@@ -1,0 +1,20 @@
+{
+  "storefront": {
+    "sha256": "051a05aabe5d1717554eeb1ccee9d971cb2c373896752c21ec733e3ba50e062d",
+    "targets": ["lodash", "is-number"],
+    "install": ["ci"],
+    "build": ["node", "node_modules/typescript/bin/tsc"],
+    "load": ["node", "dist/checkout.js"],
+    "test": ["node", "node_modules/vitest/vitest.mjs", "run", "--reporter=json", "--maxWorkers=1"],
+    "suite": "src/storefront.test.ts"
+  },
+  "meter": {
+    "sha256": "776715373ae0511fdaf4d565984023d07e3a8bf5c7ea7a75c1f04525b3c2f6db",
+    "targets": ["is-number", "lodash"],
+    "install": ["ci"],
+    "build": ["node", "node_modules/typescript/bin/tsc", "--pretty", "false"],
+    "load": ["node", "dist/usage.js"],
+    "test": ["node", "node_modules/vitest/vitest.mjs", "run", "src/usage.test.ts", "--reporter=json", "--maxWorkers=1"],
+    "suite": "src/usage.test.ts"
+  }
+}
