@@ -1,0 +1,61 @@
+{
+  "baselineMismatch": false,
+  "target": "is-number",
+  "snapshotSha256": "6ad046ec78d134cc1e6462d85ebad76edb0f1a12c6dfe0359f5a5cce6ca283a7",
+  "originalUnchanged": true,
+  "baseline": {
+    "removed": false,
+    "install": "passed",
+    "build": "passed",
+    "tests": {
+      "src/storefront.test.ts :: checkout preserves first occurrence": "passed",
+      "src/storefront.test.ts :: empty cart stays empty": "passed",
+      "src/storefront.test.ts :: account shows the customer": "passed",
+      "src/storefront.test.ts :: legacy delivery estimate": "failed"
+    },
+    "resolved": true,
+    "checks": {
+      "install": "passed",
+      "compile": "passed",
+      "load": "passed",
+      "tests": "failed"
+    },
+    "resolution": "/app/node_modules/is-number/index.js",
+    "lockSha256": "058926edaff11063f4076f50382f3558ceac24b745028017919ea45f04c01736",
+    "testExit": 1
+  },
+  "candidate": {
+    "removed": true,
+    "install": "passed",
+    "build": "passed",
+    "tests": {
+      "src/storefront.test.ts :: checkout preserves first occurrence": "passed",
+      "src/storefront.test.ts :: empty cart stays empty": "passed",
+      "src/storefront.test.ts :: account shows the customer": "passed",
+      "src/storefront.test.ts :: legacy delivery estimate": "failed"
+    },
+    "resolved": false,
+    "checks": {
+      "install": "passed",
+      "compile": "passed",
+      "load": "passed",
+      "tests": "failed"
+    },
+    "resolution": "absent",
+    "lockSha256": "7e228f412f92c21b5bdb981a202cafdf04fb0020fbc44b83694dc57b456e8f2b",
+    "testExit": 1
+  },
+  "comparison": {
+    "verdict": "no new failures",
+    "preExistingFailures": [
+      "test: src/storefront.test.ts :: legacy delivery estimate"
+    ],
+    "newFailures": [],
+    "repeatedFailures": [
+      "test: src/storefront.test.ts :: legacy delivery estimate"
+    ],
+    "limitations": []
+  },
+  "attempts": 2,
+  "consistent": true
+}

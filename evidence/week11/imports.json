@@ -1,0 +1,411 @@
+{
+  "summary": {
+    "controlled": {
+      "tp": 10,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1,
+      "recall": 0.9090909090909091
+    },
+    "external": {
+      "tp": 58,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1
+    },
+    "combined": {
+      "tp": 68,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1,
+      "recall": 0.9855072463768116
+    }
+  },
+  "cases": [
+    {
+      "name": "alias",
+      "expected": [
+        "src/main.ts:1 lodash"
+      ],
+      "actual": [
+        "src/main.ts:1 lodash"
+      ],
+      "missed": [],
+      "extra": [],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "code": "import {uniq as distinct} from 'lodash'; distinct([])"
+    },
+    {
+      "name": "cycle",
+      "expected": [
+        "src/main.ts:1 alpha"
+      ],
+      "actual": [
+        "src/main.ts:1 alpha"
+      ],
+      "missed": [],
+      "extra": [],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "cycles": [
+        [
+          "src/main.ts",
+          "src/peer.ts"
+        ]
+      ],
+      "code": "import './peer'; import x from 'alpha'"
+    },
+    {
+      "name": "literal dynamic",
+      "expected": [
+        "src/main.ts:1 lazy"
+      ],
+      "actual": [
+        "src/main.ts:1 lazy"
+      ],
+      "missed": [],
+      "extra": [],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "code": "void import('lazy')"
+    },
+    {
+      "name": "computed dynamic",
+      "expected": [],
+      "actual": [],
+      "missed": [],
+      "extra": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "review": [
+        {
+          "file": "src/main.ts",
+          "line": 1,
+          "reason": "computed import",
+          "reference": "import(lib)"
+        }
+      ],
+      "code": "const lib='lazy'; void import(lib)"
+    },
+    {
+      "name": "script only",
+      "expected": [],
+      "actual": [],
+      "missed": [],
+      "extra": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "review": [
+        {
+          "file": "package.json",
+          "line": 1,
+          "reason": "script",
+          "reference": "build: tsc"
+        }
+      ],
+      "code": "export const id=1"
+    },
+    {
+      "name": "shared dependency",
+      "expected": [
+        "src/main.ts:1 left",
+        "src/main.ts:2 right"
+      ],
+      "actual": [
+        "src/main.ts:1 left",
+        "src/main.ts:2 right"
+      ],
+      "missed": [],
+      "extra": [],
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "retained": [
+        "node_modules/shared"
+      ],
+      "code": "import 'left';\nimport 'right'"
+    },
+    {
+      "name": "shadowed require",
+      "expected": [],
+      "actual": [],
+      "missed": [],
+      "extra": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "code": "function f(require:any){require('ghost')}"
+    },
+    {
+      "name": "re-export",
+      "expected": [
+        "src/main.ts:1 @scope/mod/sub"
+      ],
+      "actual": [
+        "src/main.ts:1 @scope/mod/sub"
+      ],
+      "missed": [],
+      "extra": [],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "code": "export {x as y} from '@scope/mod/sub'"
+    },
+    {
+      "name": "commonjs",
+      "expected": [
+        "src/main.ts:1 common"
+      ],
+      "actual": [
+        "src/main.ts:1 common"
+      ],
+      "missed": [],
+      "extra": [],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "code": "const {x:y}=require('common')"
+    },
+    {
+      "name": "comments and builtins",
+      "expected": [],
+      "actual": [],
+      "missed": [],
+      "extra": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "code": "// import 'ghost'\nimport fs from 'node:fs'"
+    },
+    {
+      "name": "subpath",
+      "expected": [
+        "src/main.ts:1 lodash/uniq"
+      ],
+      "actual": [
+        "src/main.ts:1 lodash/uniq"
+      ],
+      "missed": [],
+      "extra": [],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "code": "import uniq from 'lodash/uniq'"
+    },
+    {
+      "name": "similar names",
+      "expected": [
+        "src/main.ts:1 lodash-es"
+      ],
+      "actual": [
+        "src/main.ts:1 lodash-es"
+      ],
+      "missed": [],
+      "extra": [],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "code": "import 'lodash-es'"
+    },
+    {
+      "name": "TS import assignment",
+      "expected": [
+        "src/main.ts:1 legacy-lib"
+      ],
+      "actual": [],
+      "missed": [
+        "src/main.ts:1 legacy-lib"
+      ],
+      "extra": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "code": "import lib = require('legacy-lib'); lib.run()"
+    },
+    {
+      "name": "mixed bindings",
+      "expected": [
+        "src/main.ts:1 two"
+      ],
+      "actual": [
+        "src/main.ts:1 two"
+      ],
+      "missed": [],
+      "extra": [],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "code": "import {a,b} from 'two'"
+    }
+  ],
+  "projects": [
+    {
+      "name": "cache",
+      "expected": [
+        "src/restoreImpl.ts:1 @actions/cache",
+        "src/restoreImpl.ts:2 @actions/core",
+        "src/saveImpl.ts:1 @actions/cache",
+        "src/saveImpl.ts:2 @actions/core",
+        "src/stateProvider.ts:1 @actions/core",
+        "src/utils/actionUtils.ts:1 @actions/cache",
+        "src/utils/actionUtils.ts:2 @actions/core"
+      ],
+      "actual": [
+        "src/restoreImpl.ts:1 @actions/cache",
+        "src/restoreImpl.ts:2 @actions/core",
+        "src/saveImpl.ts:1 @actions/cache",
+        "src/saveImpl.ts:2 @actions/core",
+        "src/stateProvider.ts:1 @actions/core",
+        "src/utils/actionUtils.ts:1 @actions/cache",
+        "src/utils/actionUtils.ts:2 @actions/core"
+      ],
+      "missed": [],
+      "extra": [],
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "revision": "5a3ec84eff668545956fd18022155c47e93e2684",
+      "lockfileVersion": 2,
+      "files": 10
+    },
+    {
+      "name": "checkout",
+      "expected": [
+        "src/git-auth-helper.ts:11 uuid",
+        "src/git-auth-helper.ts:2 @actions/core",
+        "src/git-auth-helper.ts:3 @actions/exec",
+        "src/git-auth-helper.ts:5 @actions/io",
+        "src/git-command-manager.ts:1 @actions/core",
+        "src/git-command-manager.ts:2 @actions/exec",
+        "src/git-command-manager.ts:5 @actions/io",
+        "src/git-directory-helper.ts:2 @actions/core",
+        "src/git-directory-helper.ts:5 @actions/io",
+        "src/git-source-provider.ts:1 @actions/core",
+        "src/git-source-provider.ts:7 @actions/io",
+        "src/github-api-helper.ts:2 @actions/core",
+        "src/github-api-helper.ts:4 @actions/github",
+        "src/github-api-helper.ts:5 @actions/io",
+        "src/github-api-helper.ts:8 @actions/tool-cache",
+        "src/github-api-helper.ts:9 uuid",
+        "src/input-helper.ts:1 @actions/core",
+        "src/input-helper.ts:3 @actions/github",
+        "src/main.ts:1 @actions/core",
+        "src/main.ts:2 @actions/core/lib/command",
+        "src/misc/generate-docs.ts:4 js-yaml",
+        "src/ref-helper.ts:2 @actions/core",
+        "src/ref-helper.ts:3 @actions/github",
+        "src/retry-helper.ts:1 @actions/core",
+        "src/state-helper.ts:1 @actions/core",
+        "src/workflow-context-helper.ts:1 @actions/core"
+      ],
+      "actual": [
+        "src/git-auth-helper.ts:11 uuid",
+        "src/git-auth-helper.ts:2 @actions/core",
+        "src/git-auth-helper.ts:3 @actions/exec",
+        "src/git-auth-helper.ts:5 @actions/io",
+        "src/git-command-manager.ts:1 @actions/core",
+        "src/git-command-manager.ts:2 @actions/exec",
+        "src/git-command-manager.ts:5 @actions/io",
+        "src/git-directory-helper.ts:2 @actions/core",
+        "src/git-directory-helper.ts:5 @actions/io",
+        "src/git-source-provider.ts:1 @actions/core",
+        "src/git-source-provider.ts:7 @actions/io",
+        "src/github-api-helper.ts:2 @actions/core",
+        "src/github-api-helper.ts:4 @actions/github",
+        "src/github-api-helper.ts:5 @actions/io",
+        "src/github-api-helper.ts:8 @actions/tool-cache",
+        "src/github-api-helper.ts:9 uuid",
+        "src/input-helper.ts:1 @actions/core",
+        "src/input-helper.ts:3 @actions/github",
+        "src/main.ts:1 @actions/core",
+        "src/main.ts:2 @actions/core/lib/command",
+        "src/misc/generate-docs.ts:4 js-yaml",
+        "src/ref-helper.ts:2 @actions/core",
+        "src/ref-helper.ts:3 @actions/github",
+        "src/retry-helper.ts:1 @actions/core",
+        "src/state-helper.ts:1 @actions/core",
+        "src/workflow-context-helper.ts:1 @actions/core"
+      ],
+      "missed": [],
+      "extra": [],
+      "tp": 26,
+      "fp": 0,
+      "fn": 0,
+      "revision": "11bd71901bbe5b1630ceea73d27597364c9af683",
+      "lockfileVersion": 3,
+      "files": 17
+    },
+    {
+      "name": "setup-node",
+      "expected": [
+        "src/authutil.ts:4 @actions/core",
+        "src/authutil.ts:5 @actions/github",
+        "src/cache-restore.ts:1 @actions/cache",
+        "src/cache-restore.ts:2 @actions/core",
+        "src/cache-restore.ts:3 @actions/glob",
+        "src/cache-save.ts:1 @actions/core",
+        "src/cache-save.ts:2 @actions/cache",
+        "src/cache-utils.ts:1 @actions/core",
+        "src/cache-utils.ts:2 @actions/exec",
+        "src/cache-utils.ts:3 @actions/cache",
+        "src/cache-utils.ts:4 @actions/glob",
+        "src/distributions/base-distribution-prerelease.ts:1 @actions/tool-cache",
+        "src/distributions/base-distribution-prerelease.ts:3 semver",
+        "src/distributions/base-distribution.ts:1 uuid",
+        "src/distributions/base-distribution.ts:2 @actions/tool-cache",
+        "src/distributions/base-distribution.ts:3 @actions/http-client",
+        "src/distributions/base-distribution.ts:4 @actions/core",
+        "src/distributions/base-distribution.ts:5 @actions/io",
+        "src/distributions/base-distribution.ts:7 semver",
+        "src/distributions/official_builds/official_builds.ts:1 @actions/core",
+        "src/distributions/official_builds/official_builds.ts:2 @actions/tool-cache",
+        "src/main.ts:1 @actions/core",
+        "src/util.ts:1 @actions/core",
+        "src/util.ts:2 @actions/exec",
+        "src/util.ts:3 @actions/io"
+      ],
+      "actual": [
+        "src/authutil.ts:4 @actions/core",
+        "src/authutil.ts:5 @actions/github",
+        "src/cache-restore.ts:1 @actions/cache",
+        "src/cache-restore.ts:2 @actions/core",
+        "src/cache-restore.ts:3 @actions/glob",
+        "src/cache-save.ts:1 @actions/core",
+        "src/cache-save.ts:2 @actions/cache",
+        "src/cache-utils.ts:1 @actions/core",
+        "src/cache-utils.ts:2 @actions/exec",
+        "src/cache-utils.ts:3 @actions/cache",
+        "src/cache-utils.ts:4 @actions/glob",
+        "src/distributions/base-distribution-prerelease.ts:1 @actions/tool-cache",
+        "src/distributions/base-distribution-prerelease.ts:3 semver",
+        "src/distributions/base-distribution.ts:1 uuid",
+        "src/distributions/base-distribution.ts:2 @actions/tool-cache",
+        "src/distributions/base-distribution.ts:3 @actions/http-client",
+        "src/distributions/base-distribution.ts:4 @actions/core",
+        "src/distributions/base-distribution.ts:5 @actions/io",
+        "src/distributions/base-distribution.ts:7 semver",
+        "src/distributions/official_builds/official_builds.ts:1 @actions/core",
+        "src/distributions/official_builds/official_builds.ts:2 @actions/tool-cache",
+        "src/main.ts:1 @actions/core",
+        "src/util.ts:1 @actions/core",
+        "src/util.ts:2 @actions/exec",
+        "src/util.ts:3 @actions/io"
+      ],
+      "missed": [],
+      "extra": [],
+      "tp": 25,
+      "fp": 0,
+      "fn": 0,
+      "revision": "49933ea5288caeca8642d1e84afbd3f7d6820020",
+      "lockfileVersion": 3,
+      "files": 16
+    }
+  ]
+}

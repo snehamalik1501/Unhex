@@ -1,0 +1,14 @@
+{
+  "revision": "1ee3fbada1ef47f51e2dd93512cbeb6617253b7c",
+  "node": "v24.18.0",
+  "npm": "11.16.0",
+  "build": 0,
+  "testExit": 1,
+  "tests": {
+    "checkout preserves first occurrence": "passed",
+    "empty cart stays empty": "passed",
+    "account shows the customer": "passed",
+    "legacy delivery estimate": "failed"
+  },
+  "verified": true
+}

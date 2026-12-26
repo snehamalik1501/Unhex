@@ -1,0 +1,70 @@
+{
+  "verdict": "new failures",
+  "verdictSource": "/comparison/verdict",
+  "status": "keep dependency",
+  "recommendation": {
+    "text": "Keep lodash until the new failures are fixed. Then repeat the experiment.",
+    "sources": [
+      "/baseline/checks/load",
+      "/candidate/checks/load",
+      "/comparison/newFailures",
+      "/comparison/verdict"
+    ]
+  },
+  "facts": [
+    {
+      "code": "load",
+      "text": "Startup failed after the change.",
+      "sources": [
+        "/baseline/checks/load",
+        "/candidate/checks/load"
+      ]
+    },
+    {
+      "code": "regression",
+      "text": "The comparison lists new failures.",
+      "sources": [
+        "/comparison/newFailures"
+      ]
+    },
+    {
+      "code": "blocked",
+      "text": "Candidate tests were blocked.",
+      "sources": [
+        "/candidate/checks/tests"
+      ]
+    },
+    {
+      "code": "existing",
+      "text": "The baseline already had failures.",
+      "sources": [
+        "/comparison/preExistingFailures"
+      ]
+    },
+    {
+      "code": "limitations",
+      "text": "The comparison lists limitations.",
+      "sources": [
+        "/comparison/limitations"
+      ]
+    },
+    {
+      "code": "usage",
+      "text": "The scan lists source references.",
+      "sources": [
+        "/usage/0"
+      ]
+    },
+    {
+      "code": "paths",
+      "text": "Source paths reach this package.",
+      "sources": [
+        "/affected"
+      ]
+    }
+  ],
+  "ai": {
+    "status": "off",
+    "summary": null
+  }
+}

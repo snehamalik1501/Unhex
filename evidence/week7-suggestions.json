@@ -1,0 +1,12 @@
+{
+  "candidates": [
+    {
+      "file": "src/cart.ts",
+      "line": 4,
+      "expression": "lodash.uniq(ids)",
+      "replacement": "[...new Set(ids)]"
+    }
+  ],
+  "skipped": [],
+  "scope": "Visible project callers only. External inputs and custom iterators are outside this analysis."
+}

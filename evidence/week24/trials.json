@@ -1,0 +1,816 @@
+{
+  "unused": {
+    "target": "is-number",
+    "affected": [],
+    "cycles": [],
+    "unresolved": [],
+    "lockfile": {
+      "status": "modeled",
+      "targetStillReachable": false,
+      "retained": [],
+      "unreachable": [
+        "node_modules/is-number"
+      ]
+    },
+    "revision": "2ecf404e42221f5c7dbcb0c26115d2bda1bed18a+1311883b00d8",
+    "usage": [],
+    "unusedCandidates": [
+      "is-number"
+    ],
+    "inventory": [
+      {
+        "name": "@types/lodash",
+        "section": "devDependencies",
+        "requested": "^4",
+        "locked": "4.17.28"
+      },
+      {
+        "name": "@types/node",
+        "section": "devDependencies",
+        "requested": "^24",
+        "locked": "24.19.5"
+      },
+      {
+        "name": "is-number",
+        "section": "dependencies",
+        "requested": "7.0.0",
+        "locked": "7.0.0"
+      },
+      {
+        "name": "lodash",
+        "section": "dependencies",
+        "requested": "^4.17.21",
+        "locked": "4.18.1"
+      },
+      {
+        "name": "typescript",
+        "section": "devDependencies",
+        "requested": "~5.9.3",
+        "locked": "5.9.3"
+      },
+      {
+        "name": "vitest",
+        "section": "devDependencies",
+        "requested": "^4",
+        "locked": "4.1.12"
+      }
+    ],
+    "baselineMismatch": false,
+    "profile": "storefront",
+    "cleanupVerified": true,
+    "snapshotSha256": "6ad046ec78d134cc1e6462d85ebad76edb0f1a12c6dfe0359f5a5cce6ca283a7",
+    "originalUnchanged": true,
+    "baseline": {
+      "removed": false,
+      "install": "passed",
+      "build": "passed",
+      "tests": {
+        "src/storefront.test.ts :: checkout preserves first occurrence": "passed",
+        "src/storefront.test.ts :: empty cart stays empty": "passed",
+        "src/storefront.test.ts :: account shows the customer": "passed",
+        "src/storefront.test.ts :: legacy delivery estimate": "failed"
+      },
+      "resolved": true,
+      "checks": {
+        "install": "passed",
+        "compile": "passed",
+        "load": "passed",
+        "tests": "failed"
+      },
+      "resolution": "/app/node_modules/is-number/index.js",
+      "lockSha256": "058926edaff11063f4076f50382f3558ceac24b745028017919ea45f04c01736",
+      "loadedPackages": [
+        "lodash"
+      ],
+      "testExit": 1
+    },
+    "candidate": {
+      "removed": true,
+      "install": "passed",
+      "build": "passed",
+      "tests": {
+        "src/storefront.test.ts :: checkout preserves first occurrence": "passed",
+        "src/storefront.test.ts :: empty cart stays empty": "passed",
+        "src/storefront.test.ts :: account shows the customer": "passed",
+        "src/storefront.test.ts :: legacy delivery estimate": "failed"
+      },
+      "resolved": false,
+      "checks": {
+        "install": "passed",
+        "compile": "passed",
+        "load": "passed",
+        "tests": "failed"
+      },
+      "resolution": "absent",
+      "lockSha256": "7e228f412f92c21b5bdb981a202cafdf04fb0020fbc44b83694dc57b456e8f2b",
+      "loadedPackages": [
+        "lodash"
+      ],
+      "testExit": 1
+    },
+    "comparison": {
+      "verdict": "no new failures",
+      "preExistingFailures": [
+        "test: src/storefront.test.ts :: legacy delivery estimate"
+      ],
+      "newFailures": [],
+      "repeatedFailures": [
+        "test: src/storefront.test.ts :: legacy delivery estimate"
+      ],
+      "limitations": []
+    },
+    "attempts": 2,
+    "consistent": true,
+    "nextStep": "Review scripts and configuration before considering removal."
+  },
+  "used": {
+    "target": "lodash",
+    "affected": [
+      {
+        "file": "src/cart.ts",
+        "kind": "direct",
+        "path": [
+          "src/cart.ts",
+          "lodash"
+        ]
+      },
+      {
+        "file": "src/checkout.ts",
+        "kind": "indirect",
+        "path": [
+          "src/checkout.ts",
+          "src/cart.ts",
+          "lodash"
+        ]
+      },
+      {
+        "file": "src/storefront.test.ts",
+        "kind": "indirect",
+        "path": [
+          "src/storefront.test.ts",
+          "src/checkout.ts",
+          "src/cart.ts",
+          "lodash"
+        ]
+      }
+    ],
+    "cycles": [],
+    "unresolved": [],
+    "lockfile": {
+      "status": "modeled",
+      "targetStillReachable": false,
+      "retained": [],
+      "unreachable": [
+        "node_modules/lodash"
+      ]
+    },
+    "revision": "2ecf404e42221f5c7dbcb0c26115d2bda1bed18a+1311883b00d8",
+    "usage": [
+      {
+        "file": "src/cart.ts",
+        "line": 1,
+        "package": "lodash",
+        "specifier": "lodash",
+        "kind": "import",
+        "imported": "default",
+        "local": "lodash",
+        "enclosingFunction": null,
+        "confidence": "high"
+      },
+      {
+        "file": "src/cart.ts",
+        "line": 4,
+        "package": "lodash",
+        "specifier": "lodash",
+        "kind": "reference",
+        "imported": "uniq",
+        "local": "lodash",
+        "enclosingFunction": "cartItems",
+        "confidence": "high"
+      }
+    ],
+    "unusedCandidates": [
+      "is-number"
+    ],
+    "inventory": [
+      {
+        "name": "@types/lodash",
+        "section": "devDependencies",
+        "requested": "^4",
+        "locked": "4.17.28"
+      },
+      {
+        "name": "@types/node",
+        "section": "devDependencies",
+        "requested": "^24",
+        "locked": "24.19.5"
+      },
+      {
+        "name": "is-number",
+        "section": "dependencies",
+        "requested": "7.0.0",
+        "locked": "7.0.0"
+      },
+      {
+        "name": "lodash",
+        "section": "dependencies",
+        "requested": "^4.17.21",
+        "locked": "4.18.1"
+      },
+      {
+        "name": "typescript",
+        "section": "devDependencies",
+        "requested": "~5.9.3",
+        "locked": "5.9.3"
+      },
+      {
+        "name": "vitest",
+        "section": "devDependencies",
+        "requested": "^4",
+        "locked": "4.1.12"
+      }
+    ],
+    "baselineMismatch": false,
+    "profile": "storefront",
+    "cleanupVerified": true,
+    "snapshotSha256": "6ad046ec78d134cc1e6462d85ebad76edb0f1a12c6dfe0359f5a5cce6ca283a7",
+    "originalUnchanged": true,
+    "baseline": {
+      "removed": false,
+      "install": "passed",
+      "build": "passed",
+      "tests": {
+        "src/storefront.test.ts :: checkout preserves first occurrence": "passed",
+        "src/storefront.test.ts :: empty cart stays empty": "passed",
+        "src/storefront.test.ts :: account shows the customer": "passed",
+        "src/storefront.test.ts :: legacy delivery estimate": "failed"
+      },
+      "resolved": true,
+      "checks": {
+        "install": "passed",
+        "compile": "passed",
+        "load": "passed",
+        "tests": "failed"
+      },
+      "resolution": "/app/node_modules/lodash/lodash.js",
+      "lockSha256": "058926edaff11063f4076f50382f3558ceac24b745028017919ea45f04c01736",
+      "loadedPackages": [
+        "lodash"
+      ],
+      "testExit": 1
+    },
+    "candidate": {
+      "removed": true,
+      "install": "passed",
+      "build": "failed",
+      "tests": "blocked",
+      "resolved": false,
+      "checks": {
+        "install": "passed",
+        "compile": "passed",
+        "load": "failed",
+        "tests": "blocked"
+      },
+      "resolution": "absent",
+      "lockSha256": "019adf2521db55a153ced18ed2500336d0aa657b43090f07f21a68813ee7e997",
+      "phase": "load",
+      "diagnostic": "node:internal/modules/package_json_reader:301\n  throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);\n        ^\n\nError [ERR_MODULE_NOT_FOUND]: Cannot find package 'lodash' imported from /app/dist/cart.js\n    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:301:9)\n    at packageResolve (node:internal/modules/esm/resolve:768:81)\n    at moduleResolve (node:internal/modules/esm/resolve:859:18)\n    at defaultResolve (node:internal/modules/esm/resolve:992:11)\n    at #cachedDefaultResolve (node:internal/modules/esm/loader:701:20)\n    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:721:38)\n    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:759:56)\n    at #resolve (node:internal/modules/esm/loader:683:17)\n    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:603:35)\n    at ModuleJob.syncLink (node:internal/modules/esm/module_job:163:33) {\n  code: 'ERR_MODULE_NOT_FOUND'\n}\n\nNode.js v24.18.0"
+    },
+    "comparison": {
+      "verdict": "new failures",
+      "preExistingFailures": [
+        "test: src/storefront.test.ts :: legacy delivery estimate"
+      ],
+      "newFailures": [
+        "load: Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'lodash' imported from dist/cart.js"
+      ],
+      "repeatedFailures": [],
+      "limitations": [
+        "candidate: tests blocked"
+      ]
+    },
+    "attempts": 2,
+    "consistent": true,
+    "nextStep": "Keep lodash until the new failures are fixed. Then repeat the experiment."
+  },
+  "patch": {
+    "target": "lodash",
+    "affected": [
+      {
+        "file": "src/cart.ts",
+        "kind": "direct",
+        "path": [
+          "src/cart.ts",
+          "lodash"
+        ]
+      },
+      {
+        "file": "src/checkout.ts",
+        "kind": "indirect",
+        "path": [
+          "src/checkout.ts",
+          "src/cart.ts",
+          "lodash"
+        ]
+      },
+      {
+        "file": "src/storefront.test.ts",
+        "kind": "indirect",
+        "path": [
+          "src/storefront.test.ts",
+          "src/checkout.ts",
+          "src/cart.ts",
+          "lodash"
+        ]
+      }
+    ],
+    "cycles": [],
+    "unresolved": [],
+    "lockfile": {
+      "status": "modeled",
+      "targetStillReachable": false,
+      "retained": [],
+      "unreachable": [
+        "node_modules/lodash"
+      ]
+    },
+    "revision": "2ecf404e42221f5c7dbcb0c26115d2bda1bed18a+1311883b00d8",
+    "usage": [
+      {
+        "file": "src/cart.ts",
+        "line": 1,
+        "package": "lodash",
+        "specifier": "lodash",
+        "kind": "import",
+        "imported": "default",
+        "local": "lodash",
+        "enclosingFunction": null,
+        "confidence": "high"
+      },
+      {
+        "file": "src/cart.ts",
+        "line": 4,
+        "package": "lodash",
+        "specifier": "lodash",
+        "kind": "reference",
+        "imported": "uniq",
+        "local": "lodash",
+        "enclosingFunction": "cartItems",
+        "confidence": "high"
+      }
+    ],
+    "unusedCandidates": [
+      "is-number"
+    ],
+    "inventory": [
+      {
+        "name": "@types/lodash",
+        "section": "devDependencies",
+        "requested": "^4",
+        "locked": "4.17.28"
+      },
+      {
+        "name": "@types/node",
+        "section": "devDependencies",
+        "requested": "^24",
+        "locked": "24.19.5"
+      },
+      {
+        "name": "is-number",
+        "section": "dependencies",
+        "requested": "7.0.0",
+        "locked": "7.0.0"
+      },
+      {
+        "name": "lodash",
+        "section": "dependencies",
+        "requested": "^4.17.21",
+        "locked": "4.18.1"
+      },
+      {
+        "name": "typescript",
+        "section": "devDependencies",
+        "requested": "~5.9.3",
+        "locked": "5.9.3"
+      },
+      {
+        "name": "vitest",
+        "section": "devDependencies",
+        "requested": "^4",
+        "locked": "4.1.12"
+      }
+    ],
+    "baselineMismatch": false,
+    "profile": "storefront",
+    "cleanupVerified": true,
+    "snapshotSha256": "6ad046ec78d134cc1e6462d85ebad76edb0f1a12c6dfe0359f5a5cce6ca283a7",
+    "originalUnchanged": true,
+    "baseline": {
+      "removed": false,
+      "install": "passed",
+      "build": "passed",
+      "tests": {
+        "src/storefront.test.ts :: checkout preserves first occurrence": "passed",
+        "src/storefront.test.ts :: empty cart stays empty": "passed",
+        "src/storefront.test.ts :: account shows the customer": "passed",
+        "src/storefront.test.ts :: legacy delivery estimate": "failed"
+      },
+      "resolved": true,
+      "checks": {
+        "install": "passed",
+        "compile": "passed",
+        "load": "passed",
+        "tests": "failed"
+      },
+      "resolution": "/app/node_modules/lodash/lodash.js",
+      "lockSha256": "058926edaff11063f4076f50382f3558ceac24b745028017919ea45f04c01736",
+      "loadedPackages": [
+        "lodash"
+      ],
+      "testExit": 1
+    },
+    "candidate": {
+      "removed": true,
+      "install": "passed",
+      "build": "passed",
+      "tests": {
+        "src/storefront.test.ts :: checkout preserves first occurrence": "passed",
+        "src/storefront.test.ts :: empty cart stays empty": "passed",
+        "src/storefront.test.ts :: account shows the customer": "passed",
+        "src/storefront.test.ts :: legacy delivery estimate": "failed"
+      },
+      "resolved": false,
+      "checks": {
+        "install": "passed",
+        "compile": "passed",
+        "load": "passed",
+        "tests": "failed"
+      },
+      "resolution": "absent",
+      "lockSha256": "019adf2521db55a153ced18ed2500336d0aa657b43090f07f21a68813ee7e997",
+      "loadedPackages": [],
+      "testExit": 1
+    },
+    "diff": "--- a/storefront/src/cart.ts\n+++ b/storefront/src/cart.ts\n@@ -1,6 +1,4 @@\n-import lodash from 'lodash';\n-\n export function cartItems(ids: string[]) {\n-  return lodash.uniq(ids);\n+  return [...new Set(ids)];\n }\n \n--- a/storefront/package.json\n+++ b/storefront/package.json\n@@ -1 +1 @@\n-{\"name\":\"storefront\",\"private\":true,\"version\":\"1.0.0\",\"type\":\"module\",\"scripts\":{\"build\":\"tsc\",\"test\":\"vitest run\"},\"dependencies\":{\"lodash\":\"^4.17.21\",\"is-number\":\"7.0.0\"},\"devDependencies\":{\"typescript\":\"~5.9.3\",\"@types/lodash\":\"^4\",\"vitest\":\"^4\",\"@types/node\":\"^24\"}}\n+{\"name\":\"storefront\",\"private\":true,\"version\":\"1.0.0\",\"type\":\"module\",\"scripts\":{\"build\":\"tsc\",\"test\":\"vitest run\"},\"dependencies\":{\"is-number\":\"7.0.0\"},\"devDependencies\":{\"@types/lodash\":\"^4\",\"@types/node\":\"^24\",\"typescript\":\"~5.9.3\",\"vitest\":\"^4\"}}\n\\ No newline at end of file\n--- a/storefront/package-lock.json\n+++ b/storefront/package-lock.json\n@@ -8,8 +8,7 @@\n       \"name\": \"storefront\",\n       \"version\": \"1.0.0\",\n       \"dependencies\": {\n-        \"is-number\": \"7.0.0\",\n-        \"lodash\": \"^4.17.21\"\n+        \"is-number\": \"7.0.0\"\n       },\n       \"devDependencies\": {\n         \"@types/lodash\": \"^4\",\n@@ -872,12 +871,6 @@\n         \"type\": \"opencollective\",\n         \"url\": \"https://opencollective.com/parcel\"\n       }\n-    },\n-    \"node_modules/lodash\": {\n-      \"version\": \"4.18.1\",\n-      \"resolved\": \"https://registry.npmjs.org/lodash/-/lodash-4.18.1.tgz\",\n-      \"integrity\": \"sha512-dMInicTPVE8d1e5otfwmmjlxkZoUpiVLwyeTdUsi/Caj/gfzzblBcCE5sRHV/AsjuCmxWrte2TNGSYuCeCq+0Q==\",\n-      \"license\": \"MIT\"\n     },\n     \"node_modules/magic-string\": {\n       \"version\": \"0.30.21\",\n",
+    "comparison": {
+      "verdict": "no new failures",
+      "preExistingFailures": [
+        "test: src/storefront.test.ts :: legacy delivery estimate"
+      ],
+      "newFailures": [],
+      "repeatedFailures": [
+        "test: src/storefront.test.ts :: legacy delivery estimate"
+      ],
+      "limitations": []
+    },
+    "attempts": 2,
+    "consistent": true,
+    "count": 1,
+    "secondPassDiff": "",
+    "verified": true
+  },
+  "compiler": {
+    "scenario": "compiler",
+    "comparison": {
+      "verdict": "new failures",
+      "preExistingFailures": [
+        "test: src/storefront.test.ts :: legacy delivery estimate"
+      ],
+      "newFailures": [
+        "compile: src/probe.ts(1,38): error TS2307: Cannot find module 'is-number/package.json' or its corresponding type declarations."
+      ],
+      "repeatedFailures": [],
+      "limitations": [
+        "candidate: load blocked",
+        "candidate: tests blocked"
+      ]
+    },
+    "consistent": true,
+    "attempts": 2,
+    "pairs": [
+      {
+        "baselineMismatch": false,
+        "target": "is-number",
+        "profile": "storefront",
+        "cleanupVerified": true,
+        "snapshotSha256": "ec858cc362520282f56147d9c686b380816ee3fc5fe2ecbeb496107064002201",
+        "originalUnchanged": true,
+        "baseline": {
+          "removed": false,
+          "install": "passed",
+          "build": "passed",
+          "tests": {
+            "src/storefront.test.ts :: checkout preserves first occurrence": "passed",
+            "src/storefront.test.ts :: empty cart stays empty": "passed",
+            "src/storefront.test.ts :: account shows the customer": "passed",
+            "src/storefront.test.ts :: legacy delivery estimate": "failed"
+          },
+          "resolved": true,
+          "checks": {
+            "install": "passed",
+            "compile": "passed",
+            "load": "passed",
+            "tests": "failed"
+          },
+          "resolution": "/app/node_modules/is-number/index.js",
+          "lockSha256": "058926edaff11063f4076f50382f3558ceac24b745028017919ea45f04c01736",
+          "loadedPackages": [
+            "lodash"
+          ],
+          "testExit": 1
+        },
+        "candidate": {
+          "removed": true,
+          "install": "passed",
+          "build": "failed",
+          "tests": "blocked",
+          "resolved": false,
+          "checks": {
+            "install": "passed",
+            "compile": "failed",
+            "load": "blocked",
+            "tests": "blocked"
+          },
+          "resolution": "absent",
+          "lockSha256": "7e228f412f92c21b5bdb981a202cafdf04fb0020fbc44b83694dc57b456e8f2b",
+          "phase": "compile",
+          "diagnostic": "src/probe.ts(1,38): error TS2307: Cannot find module 'is-number/package.json' or its corresponding type declarations."
+        }
+      },
+      {
+        "baselineMismatch": false,
+        "target": "is-number",
+        "profile": "storefront",
+        "cleanupVerified": true,
+        "snapshotSha256": "ec858cc362520282f56147d9c686b380816ee3fc5fe2ecbeb496107064002201",
+        "originalUnchanged": true,
+        "baseline": {
+          "removed": false,
+          "install": "passed",
+          "build": "passed",
+          "tests": {
+            "src/storefront.test.ts :: checkout preserves first occurrence": "passed",
+            "src/storefront.test.ts :: empty cart stays empty": "passed",
+            "src/storefront.test.ts :: account shows the customer": "passed",
+            "src/storefront.test.ts :: legacy delivery estimate": "failed"
+          },
+          "resolved": true,
+          "checks": {
+            "install": "passed",
+            "compile": "passed",
+            "load": "passed",
+            "tests": "failed"
+          },
+          "resolution": "/app/node_modules/is-number/index.js",
+          "lockSha256": "058926edaff11063f4076f50382f3558ceac24b745028017919ea45f04c01736",
+          "loadedPackages": [
+            "lodash"
+          ],
+          "testExit": 1
+        },
+        "candidate": {
+          "removed": true,
+          "install": "passed",
+          "build": "failed",
+          "tests": "blocked",
+          "resolved": false,
+          "checks": {
+            "install": "passed",
+            "compile": "failed",
+            "load": "blocked",
+            "tests": "blocked"
+          },
+          "resolution": "absent",
+          "lockSha256": "7e228f412f92c21b5bdb981a202cafdf04fb0020fbc44b83694dc57b456e8f2b",
+          "phase": "compile",
+          "diagnostic": "src/probe.ts(1,38): error TS2307: Cannot find module 'is-number/package.json' or its corresponding type declarations."
+        }
+      }
+    ]
+  },
+  "flaky": {
+    "scenario": "flaky",
+    "comparison": {
+      "verdict": "inconclusive",
+      "preExistingFailures": [
+        "test: src/storefront.test.ts :: legacy delivery estimate"
+      ],
+      "newFailures": [],
+      "repeatedFailures": [
+        "test: src/storefront.test.ts :: legacy delivery estimate"
+      ],
+      "limitations": [
+        "Runs disagreed. A third clean pair was run. First-run findings are provisional."
+      ],
+      "observations": [
+        {
+          "verdict": "no new failures",
+          "preExistingFailures": [
+            "test: src/storefront.test.ts :: legacy delivery estimate"
+          ],
+          "newFailures": [],
+          "repeatedFailures": [
+            "test: src/storefront.test.ts :: legacy delivery estimate"
+          ],
+          "limitations": []
+        },
+        {
+          "verdict": "new failures",
+          "preExistingFailures": [
+            "test: src/storefront.test.ts :: legacy delivery estimate"
+          ],
+          "newFailures": [
+            "test: src/storefront.test.ts :: account shows the customer"
+          ],
+          "repeatedFailures": [
+            "test: src/storefront.test.ts :: legacy delivery estimate"
+          ],
+          "limitations": []
+        },
+        {
+          "verdict": "no new failures",
+          "preExistingFailures": [
+            "test: src/storefront.test.ts :: legacy delivery estimate"
+          ],
+          "newFailures": [],
+          "repeatedFailures": [
+            "test: src/storefront.test.ts :: legacy delivery estimate"
+          ],
+          "limitations": []
+        }
+      ]
+    },
+    "consistent": false,
+    "attempts": 3,
+    "pairs": [
+      {
+        "baselineMismatch": false,
+        "target": "is-number",
+        "profile": "storefront",
+        "cleanupVerified": true,
+        "snapshotSha256": "eb505e85c1066c8c496b2a09d5c956a5976029bd2a0b11def10243074dfacfbd",
+        "originalUnchanged": true,
+        "baseline": {
+          "removed": false,
+          "install": "passed",
+          "build": "passed",
+          "tests": {
+            "src/storefront.test.ts :: checkout preserves first occurrence": "passed",
+            "src/storefront.test.ts :: empty cart stays empty": "passed",
+            "src/storefront.test.ts :: account shows the customer": "passed",
+            "src/storefront.test.ts :: legacy delivery estimate": "failed"
+          },
+          "resolved": true,
+          "checks": {
+            "install": "passed",
+            "compile": "passed",
+            "load": "passed",
+            "tests": "failed"
+          },
+          "resolution": "/app/node_modules/is-number/index.js",
+          "lockSha256": "058926edaff11063f4076f50382f3558ceac24b745028017919ea45f04c01736",
+          "loadedPackages": [
+            "lodash"
+          ],
+          "testExit": 1
+        },
+        "candidate": {
+          "removed": true,
+          "install": "passed",
+          "build": "passed",
+          "tests": {
+            "src/storefront.test.ts :: checkout preserves first occurrence": "passed",
+            "src/storefront.test.ts :: empty cart stays empty": "passed",
+            "src/storefront.test.ts :: account shows the customer": "passed",
+            "src/storefront.test.ts :: legacy delivery estimate": "failed"
+          },
+          "resolved": false,
+          "checks": {
+            "install": "passed",
+            "compile": "passed",
+            "load": "passed",
+            "tests": "failed"
+          },
+          "resolution": "absent",
+          "lockSha256": "7e228f412f92c21b5bdb981a202cafdf04fb0020fbc44b83694dc57b456e8f2b",
+          "loadedPackages": [
+            "lodash"
+          ],
+          "testExit": 1
+        }
+      },
+      {
+        "baselineMismatch": false,
+        "target": "is-number",
+        "profile": "storefront",
+        "cleanupVerified": true,
+        "snapshotSha256": "eb505e85c1066c8c496b2a09d5c956a5976029bd2a0b11def10243074dfacfbd",
+        "originalUnchanged": true,
+        "baseline": {
+          "removed": false,
+          "install": "passed",
+          "build": "passed",
+          "tests": {
+            "src/storefront.test.ts :: checkout preserves first occurrence": "passed",
+            "src/storefront.test.ts :: empty cart stays empty": "passed",
+            "src/storefront.test.ts :: account shows the customer": "passed",
+            "src/storefront.test.ts :: legacy delivery estimate": "failed"
+          },
+          "resolved": true,
+          "checks": {
+            "install": "passed",
+            "compile": "passed",
+            "load": "passed",
+            "tests": "failed"
+          },
+          "resolution": "/app/node_modules/is-number/index.js",
+          "lockSha256": "058926edaff11063f4076f50382f3558ceac24b745028017919ea45f04c01736",
+          "loadedPackages": [
+            "lodash"
+          ],
+          "testExit": 1
+        },
+        "candidate": {
+          "removed": true,
+          "install": "passed",
+          "build": "passed",
+          "tests": {
+            "src/storefront.test.ts :: checkout preserves first occurrence": "passed",
+            "src/storefront.test.ts :: empty cart stays empty": "passed",
+            "src/storefront.test.ts :: account shows the customer": "failed",
+            "src/storefront.test.ts :: legacy delivery estimate": "failed"
+          },
+          "resolved": false,
+          "checks": {
+            "install": "passed",
+            "compile": "passed",
+            "load": "passed",
+            "tests": "failed"
+          },
+          "resolution": "absent",
+          "lockSha256": "7e228f412f92c21b5bdb981a202cafdf04fb0020fbc44b83694dc57b456e8f2b",
+          "loadedPackages": [
+            "lodash"
+          ],
+          "testExit": 1
+        }
+      },
+      {
+        "baselineMismatch": false,
+        "target": "is-number",
+        "profile": "storefront",
+        "cleanupVerified": true,
+        "snapshotSha256": "eb505e85c1066c8c496b2a09d5c956a5976029bd2a0b11def10243074dfacfbd",
+        "originalUnchanged": true,
+        "baseline": {
+          "removed": false,
+          "install": "passed",
+          "build": "passed",
+          "tests": {
+            "src/storefront.test.ts :: checkout preserves first occurrence": "passed",
+            "src/storefront.test.ts :: empty cart stays empty": "passed",
+            "src/storefront.test.ts :: account shows the customer": "passed",
+            "src/storefront.test.ts :: legacy delivery estimate": "failed"
+          },
+          "resolved": true,
+          "checks": {
+            "install": "passed",
+            "compile": "passed",
+            "load": "passed",
+            "tests": "failed"
+          },
+          "resolution": "/app/node_modules/is-number/index.js",
+          "lockSha256": "058926edaff11063f4076f50382f3558ceac24b745028017919ea45f04c01736",
+          "loadedPackages": [
+            "lodash"
+          ],
+          "testExit": 1
+        },
+        "candidate": {
+          "removed": true,
+          "install": "passed",
+          "build": "passed",
+          "tests": {
+            "src/storefront.test.ts :: checkout preserves first occurrence": "passed",
+            "src/storefront.test.ts :: empty cart stays empty": "passed",
+            "src/storefront.test.ts :: account shows the customer": "passed",
+            "src/storefront.test.ts :: legacy delivery estimate": "failed"
+          },
+          "resolved": false,
+          "checks": {
+            "install": "passed",
+            "compile": "passed",
+            "load": "passed",
+            "tests": "failed"
+          },
+          "resolution": "absent",
+          "lockSha256": "7e228f412f92c21b5bdb981a202cafdf04fb0020fbc44b83694dc57b456e8f2b",
+          "loadedPackages": [
+            "lodash"
+          ],
+          "testExit": 1
+        }
+      }
+    ]
+  }
+}

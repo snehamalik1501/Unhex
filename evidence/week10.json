@@ -1,0 +1,67 @@
+{
+  "revision": "0e9cb31066dc0a0b53d938914aa00d0e88b1fc5f",
+  "patchSha256": "b8766321f0b8d6af690c0df7e7e3ab1d17b4dfce07d41b4625d9a125fa1f8de9",
+  "node": "v24.18.0",
+  "platform": "win32-x64",
+  "esbuild": "0.25.12",
+  "settings": {
+    "bundle": true,
+    "minify": true,
+    "treeShaking": true,
+    "platform": "browser",
+    "format": "esm",
+    "target": "es2022",
+    "sourcemap": false,
+    "legalComments": "none",
+    "define": {
+      "process.env.NODE_ENV": "\"production\""
+    }
+  },
+  "entry": "export {checkout} from './src/checkout.ts'; export {account} from './src/account.ts';",
+  "gzipLevel": 9,
+  "before": {
+    "rawBytes": 73483,
+    "gzipBytes": 26607,
+    "runtimePackages": 2,
+    "scanMedianMs": 2439,
+    "installed": [
+      "is-number@7.0.0",
+      "lodash@4.18.1"
+    ],
+    "bundleSha256": "553df1b9829a2f893d11aeb162ce4d83479ddcca1991767032e2ddd76b984837",
+    "repeatBuildIdentical": true,
+    "smokeChecks": 5,
+    "scanSamplesMs": [
+      2439,
+      2392,
+      2493
+    ]
+  },
+  "after": {
+    "rawBytes": 139,
+    "gzipBytes": 123,
+    "runtimePackages": 1,
+    "scanMedianMs": 2316,
+    "installed": [
+      "is-number@7.0.0"
+    ],
+    "bundleSha256": "1f563dd59aba6de2a0be4c9a59c3d8e66404b3843c1a592f700db1d45da2a92c",
+    "repeatBuildIdentical": true,
+    "smokeChecks": 5,
+    "scanSamplesMs": [
+      2616,
+      2316,
+      2269
+    ]
+  },
+  "savings": {
+    "rawBytes": 73344,
+    "gzipBytes": 26484,
+    "runtimePackages": 1,
+    "scanMedianMs": 123
+  },
+  "errors": [],
+  "verified": true,
+  "npm": "11.16.0",
+  "originalUnchanged": true
+}

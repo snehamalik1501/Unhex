@@ -1,0 +1,42 @@
+{
+  "target": "lodash",
+  "affected": [
+    {
+      "file": "src/cart.ts",
+      "kind": "direct",
+      "path": [
+        "src/cart.ts",
+        "lodash"
+      ]
+    },
+    {
+      "file": "src/checkout.ts",
+      "kind": "indirect",
+      "path": [
+        "src/checkout.ts",
+        "src/cart.ts",
+        "lodash"
+      ]
+    },
+    {
+      "file": "src/storefront.test.ts",
+      "kind": "indirect",
+      "path": [
+        "src/storefront.test.ts",
+        "src/checkout.ts",
+        "src/cart.ts",
+        "lodash"
+      ]
+    }
+  ],
+  "cycles": [],
+  "unresolved": [],
+  "lockfile": {
+    "status": "modeled",
+    "targetStillReachable": false,
+    "retained": [],
+    "unreachable": [
+      "node_modules/lodash"
+    ]
+  }
+}

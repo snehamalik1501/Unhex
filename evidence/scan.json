@@ -1,0 +1,153 @@
+{
+  "usage": [
+    {
+      "file": "src/cart.ts",
+      "line": 1,
+      "package": "lodash",
+      "specifier": "lodash",
+      "kind": "import",
+      "imported": "default",
+      "local": "lodash",
+      "enclosingFunction": null,
+      "confidence": "high"
+    },
+    {
+      "file": "src/cart.ts",
+      "line": 4,
+      "package": "lodash",
+      "specifier": "lodash",
+      "kind": "reference",
+      "imported": "uniq",
+      "local": "lodash",
+      "enclosingFunction": "cartItems",
+      "confidence": "high"
+    },
+    {
+      "file": "src/storefront.test.ts",
+      "line": 1,
+      "package": "vitest",
+      "specifier": "vitest",
+      "kind": "import",
+      "imported": "test",
+      "local": "test",
+      "enclosingFunction": null,
+      "confidence": "high"
+    },
+    {
+      "file": "src/storefront.test.ts",
+      "line": 1,
+      "package": "vitest",
+      "specifier": "vitest",
+      "kind": "import",
+      "imported": "expect",
+      "local": "expect",
+      "enclosingFunction": null,
+      "confidence": "high"
+    },
+    {
+      "file": "src/storefront.test.ts",
+      "line": 5,
+      "package": "vitest",
+      "specifier": "vitest",
+      "kind": "reference",
+      "imported": "test",
+      "local": "test",
+      "enclosingFunction": null,
+      "confidence": "high"
+    },
+    {
+      "file": "src/storefront.test.ts",
+      "line": 6,
+      "package": "vitest",
+      "specifier": "vitest",
+      "kind": "reference",
+      "imported": "expect",
+      "local": "expect",
+      "enclosingFunction": "<anonymous>",
+      "confidence": "high"
+    },
+    {
+      "file": "src/storefront.test.ts",
+      "line": 8,
+      "package": "vitest",
+      "specifier": "vitest",
+      "kind": "reference",
+      "imported": "test",
+      "local": "test",
+      "enclosingFunction": null,
+      "confidence": "high"
+    },
+    {
+      "file": "src/storefront.test.ts",
+      "line": 9,
+      "package": "vitest",
+      "specifier": "vitest",
+      "kind": "reference",
+      "imported": "expect",
+      "local": "expect",
+      "enclosingFunction": "<anonymous>",
+      "confidence": "high"
+    },
+    {
+      "file": "src/storefront.test.ts",
+      "line": 11,
+      "package": "vitest",
+      "specifier": "vitest",
+      "kind": "reference",
+      "imported": "test",
+      "local": "test",
+      "enclosingFunction": null,
+      "confidence": "high"
+    },
+    {
+      "file": "src/storefront.test.ts",
+      "line": 12,
+      "package": "vitest",
+      "specifier": "vitest",
+      "kind": "reference",
+      "imported": "expect",
+      "local": "expect",
+      "enclosingFunction": "<anonymous>",
+      "confidence": "high"
+    },
+    {
+      "file": "src/storefront.test.ts",
+      "line": 14,
+      "package": "vitest",
+      "specifier": "vitest",
+      "kind": "reference",
+      "imported": "test",
+      "local": "test",
+      "enclosingFunction": null,
+      "confidence": "high"
+    },
+    {
+      "file": "src/storefront.test.ts",
+      "line": 16,
+      "package": "vitest",
+      "specifier": "vitest",
+      "kind": "reference",
+      "imported": "expect",
+      "local": "expect",
+      "enclosingFunction": "<anonymous>",
+      "confidence": "high"
+    }
+  ],
+  "review": [
+    {
+      "file": "package.json",
+      "line": 1,
+      "reason": "script",
+      "reference": "build: tsc"
+    },
+    {
+      "file": "package.json",
+      "line": 1,
+      "reason": "script",
+      "reference": "test: vitest run"
+    }
+  ],
+  "unusedCandidates": [
+    "is-number"
+  ]
+}

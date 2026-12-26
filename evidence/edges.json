@@ -1,0 +1,16 @@
+{
+  "unhex": [
+    "src/checkout.ts -> src/cart.ts",
+    "src/storefront.test.ts -> src/account.ts",
+    "src/storefront.test.ts -> src/checkout.ts"
+  ],
+  "dependencyCruiser": [
+    "src/checkout.ts -> src/cart.ts",
+    "src/storefront.test.ts -> src/account.ts",
+    "src/storefront.test.ts -> src/checkout.ts"
+  ],
+  "missing": [],
+  "extra": [],
+  "unresolved": [],
+  "cruiserUnresolved": []
+}

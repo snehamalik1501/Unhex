@@ -1,0 +1,31 @@
+{
+  "target": "lodash",
+  "snapshotSha256": "6ad046ec78d134cc1e6462d85ebad76edb0f1a12c6dfe0359f5a5cce6ca283a7",
+  "originalUnchanged": true,
+  "baseline": {
+    "removed": false,
+    "install": "passed",
+    "resolved": true,
+    "resolution": "/app/node_modules/lodash/lodash.js",
+    "lockSha256": "058926edaff11063f4076f50382f3558ceac24b745028017919ea45f04c01736",
+    "build": "passed",
+    "testExit": 1,
+    "tests": {
+      "checkout preserves first occurrence": "passed",
+      "empty cart stays empty": "passed",
+      "account shows the customer": "passed",
+      "legacy delivery estimate": "failed"
+    }
+  },
+  "candidate": {
+    "removed": true,
+    "install": "passed",
+    "resolved": false,
+    "resolution": "absent",
+    "lockSha256": "019adf2521db55a153ced18ed2500336d0aa657b43090f07f21a68813ee7e997",
+    "build": "failed",
+    "phase": "load",
+    "diagnostic": "node:internal/modules/package_json_reader:301\n  throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);\n        ^\n\nError [ERR_MODULE_NOT_FOUND]: Cannot find package 'lodash' imported from /app/dist/cart.js\n    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:301:9)\n    at packageResolve (node:internal/modules/esm/resolve:768:81)\n    at moduleResolve (node:internal/modules/esm/resolve:859:18)\n    at defaultResolve (node:internal/modules/esm/resolve:992:11)\n    at #cachedDefaultResolve (node:internal/modules/esm/loader:701:20)\n    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:721:38)\n    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:759:56)\n    at #resolve (node:internal/modules/esm/loader:683:17)\n    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:603:35)\n    at ModuleJob.syncLink (node:internal/modules/esm/module_job:163:33) {\n  code: 'ERR_MODULE_NOT_FOUND'\n}\n\nNode.js v24.18.0",
+    "tests": "blocked"
+  }
+}

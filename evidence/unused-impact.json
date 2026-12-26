@@ -1,0 +1,14 @@
+{
+  "target": "is-number",
+  "affected": [],
+  "cycles": [],
+  "unresolved": [],
+  "lockfile": {
+    "status": "modeled",
+    "targetStillReachable": false,
+    "retained": [],
+    "unreachable": [
+      "node_modules/is-number"
+    ]
+  }
+}

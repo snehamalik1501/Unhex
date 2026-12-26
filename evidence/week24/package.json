@@ -1,0 +1,63 @@
+{
+  "file": "unhex-2.0.0-rc.1.tgz",
+  "integrity": "sha512-8IG2J8XJBA+ezqhckjVN/1nSOq/VzCnxyPE+gPtG5XqUHxaNEPcvHvSkZ5V0zL+jAqfDLgY6tHlNdHihRhujTg==",
+  "bytes": 2608626,
+  "offlineInstall": true,
+  "version": "2.0.0-rc.1",
+  "paths": 3,
+  "unused": [
+    "is-number"
+  ],
+  "bundled": [
+    {
+      "name": "@ts-morph/common",
+      "version": "0.28.1",
+      "license": "MIT"
+    },
+    {
+      "name": "balanced-match",
+      "version": "4.0.4",
+      "license": "MIT"
+    },
+    {
+      "name": "brace-expansion",
+      "version": "5.1.6",
+      "license": "MIT"
+    },
+    {
+      "name": "code-block-writer",
+      "version": "13.0.3",
+      "license": "MIT"
+    },
+    {
+      "name": "fdir",
+      "version": "6.5.0",
+      "license": "MIT"
+    },
+    {
+      "name": "minimatch",
+      "version": "10.2.6",
+      "license": "BlueOak-1.0.0"
+    },
+    {
+      "name": "path-browserify",
+      "version": "1.0.1",
+      "license": "MIT"
+    },
+    {
+      "name": "picomatch",
+      "version": "4.0.7",
+      "license": "MIT"
+    },
+    {
+      "name": "tinyglobby",
+      "version": "0.2.17",
+      "license": "MIT"
+    },
+    {
+      "name": "ts-morph",
+      "version": "27.0.2",
+      "license": "MIT"
+    }
+  ]
+}

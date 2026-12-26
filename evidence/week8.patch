@@ -1,0 +1,41 @@
+--- a/storefront/src/cart.ts
++++ b/storefront/src/cart.ts
+@@ -1,6 +1,4 @@
+-import lodash from 'lodash';
+-
+ export function cartItems(ids: string[]) {
+-  return lodash.uniq(ids);
++  return [...new Set(ids)];
+ }
+ 
+--- a/storefront/package.json
++++ b/storefront/package.json
+@@ -1 +1 @@
+-{"name":"storefront","private":true,"version":"1.0.0","type":"module","scripts":{"build":"tsc","test":"vitest run"},"dependencies":{"lodash":"^4.17.21","is-number":"7.0.0"},"devDependencies":{"typescript":"~5.9.3","@types/lodash":"^4","vitest":"^4","@types/node":"^24"}}
++{"name":"storefront","private":true,"version":"1.0.0","type":"module","scripts":{"build":"tsc","test":"vitest run"},"dependencies":{"is-number":"7.0.0"},"devDependencies":{"@types/lodash":"^4","@types/node":"^24","typescript":"~5.9.3","vitest":"^4"}}
+\ No newline at end of file
+--- a/storefront/package-lock.json
++++ b/storefront/package-lock.json
+@@ -8,8 +8,7 @@
+       "name": "storefront",
+       "version": "1.0.0",
+       "dependencies": {
+-        "is-number": "7.0.0",
+-        "lodash": "^4.17.21"
++        "is-number": "7.0.0"
+       },
+       "devDependencies": {
+         "@types/lodash": "^4",
+@@ -872,12 +871,6 @@
+         "type": "opencollective",
+         "url": "https://opencollective.com/parcel"
+       }
+-    },
+-    "node_modules/lodash": {
+-      "version": "4.18.1",
+-      "resolved": "https://registry.npmjs.org/lodash/-/lodash-4.18.1.tgz",
+-      "integrity": "sha512-dMInicTPVE8d1e5otfwmmjlxkZoUpiVLwyeTdUsi/Caj/gfzzblBcCE5sRHV/AsjuCmxWrte2TNGSYuCeCq+0Q==",
+-      "license": "MIT"
+     },
+     "node_modules/magic-string": {
+       "version": "0.30.21",

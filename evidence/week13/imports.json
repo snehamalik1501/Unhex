@@ -1,0 +1,566 @@
+{
+  "summary": {
+    "controlled": {
+      "tp": 11,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1
+    },
+    "external": {
+      "tp": 58,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1
+    },
+    "combined": {
+      "tp": 69,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1
+    }
+  },
+  "cases": [
+    {
+      "name": "alias",
+      "before": "5c97dd2943e35678e6c802123e4e54dd5c8c2f188a273b1171d1b93b9946ac83",
+      "after": "5c97dd2943e35678e6c802123e4e54dd5c8c2f188a273b1171d1b93b9946ac83",
+      "scriptOnly": [],
+      "expected": [
+        "src/main.ts:1 lodash"
+      ],
+      "actual": [
+        "src/main.ts:1 lodash"
+      ],
+      "missed": [],
+      "extra": [],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "code": "import {uniq as distinct} from 'lodash'; distinct([])"
+    },
+    {
+      "name": "cycle",
+      "before": "393c90e0d311a9e7da315e248dd8ab4c01554539b56acd8a0632edaa8cc6f7ac",
+      "after": "393c90e0d311a9e7da315e248dd8ab4c01554539b56acd8a0632edaa8cc6f7ac",
+      "scriptOnly": [],
+      "expected": [
+        "src/main.ts:1 alpha"
+      ],
+      "actual": [
+        "src/main.ts:1 alpha"
+      ],
+      "missed": [],
+      "extra": [],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "cycles": [
+        [
+          "src/main.ts",
+          "src/peer.ts"
+        ]
+      ],
+      "code": "import './peer'; import x from 'alpha'"
+    },
+    {
+      "name": "literal dynamic",
+      "before": "c15409e0e7e9e6830744e6ccea2cb4de1b4ce00884207724a46c2346cdccd5b6",
+      "after": "c15409e0e7e9e6830744e6ccea2cb4de1b4ce00884207724a46c2346cdccd5b6",
+      "scriptOnly": [],
+      "expected": [
+        "src/main.ts:1 lazy"
+      ],
+      "actual": [
+        "src/main.ts:1 lazy"
+      ],
+      "missed": [],
+      "extra": [],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "code": "void import('lazy')"
+    },
+    {
+      "name": "computed dynamic",
+      "before": "660a27813f7c3d9bbf78e09414b13fb5f9d6b7ae018b6b63ad2c272f2ec4fc6b",
+      "after": "660a27813f7c3d9bbf78e09414b13fb5f9d6b7ae018b6b63ad2c272f2ec4fc6b",
+      "scriptOnly": [],
+      "expected": [],
+      "actual": [],
+      "missed": [],
+      "extra": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "review": [
+        {
+          "file": "src/main.ts",
+          "line": 1,
+          "reason": "computed import",
+          "reference": "import(lib)"
+        }
+      ],
+      "code": "const lib='lazy'; void import(lib)"
+    },
+    {
+      "name": "script only",
+      "before": "ce838b40d4117a52fb6af8d88debc0d3b526484284463eafad15570e0401a3f2",
+      "after": "ce838b40d4117a52fb6af8d88debc0d3b526484284463eafad15570e0401a3f2",
+      "scriptOnly": [
+        {
+          "package": "typescript",
+          "script": "build",
+          "command": "tsc"
+        }
+      ],
+      "expected": [],
+      "actual": [],
+      "missed": [],
+      "extra": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "review": [
+        {
+          "file": "package.json",
+          "line": 1,
+          "reason": "script",
+          "reference": "build: tsc"
+        }
+      ],
+      "code": "export const id=1"
+    },
+    {
+      "name": "shared dependency",
+      "before": "4d36f9d0ff3cc461788184c2319468e54bf8ba8ed62de21f982fecb20a35dd40",
+      "after": "4d36f9d0ff3cc461788184c2319468e54bf8ba8ed62de21f982fecb20a35dd40",
+      "scriptOnly": [],
+      "expected": [
+        "src/main.ts:1 left",
+        "src/main.ts:2 right"
+      ],
+      "actual": [
+        "src/main.ts:1 left",
+        "src/main.ts:2 right"
+      ],
+      "missed": [],
+      "extra": [],
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "retained": [
+        "node_modules/shared"
+      ],
+      "code": "import 'left';\nimport 'right'"
+    },
+    {
+      "name": "shadowed require",
+      "before": "d12b37696ae61bfd139567faf0efa9554b3f7fac0ff62e73e5e32b07e5389976",
+      "after": "d12b37696ae61bfd139567faf0efa9554b3f7fac0ff62e73e5e32b07e5389976",
+      "scriptOnly": [],
+      "expected": [],
+      "actual": [],
+      "missed": [],
+      "extra": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "code": "function f(require:any){require('ghost')}"
+    },
+    {
+      "name": "re-export",
+      "before": "dd5dedabb491c73e4d3e6ac8d4f084002886dafb49ca64f8964f92e2a43ef1e6",
+      "after": "dd5dedabb491c73e4d3e6ac8d4f084002886dafb49ca64f8964f92e2a43ef1e6",
+      "scriptOnly": [],
+      "expected": [
+        "src/main.ts:1 @scope/mod/sub"
+      ],
+      "actual": [
+        "src/main.ts:1 @scope/mod/sub"
+      ],
+      "missed": [],
+      "extra": [],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "code": "export {x as y} from '@scope/mod/sub'"
+    },
+    {
+      "name": "commonjs",
+      "before": "05c83c8c1d325ff3512551809002573aea56496569928961a2cea5d585149295",
+      "after": "05c83c8c1d325ff3512551809002573aea56496569928961a2cea5d585149295",
+      "scriptOnly": [],
+      "expected": [
+        "src/main.ts:1 common"
+      ],
+      "actual": [
+        "src/main.ts:1 common"
+      ],
+      "missed": [],
+      "extra": [],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "code": "const {x:y}=require('common')"
+    },
+    {
+      "name": "comments and builtins",
+      "before": "233a1b83ca6217f3d9a5ce8aa76b3c61a6a26ab1a62114cfbcd0db3eb9e31c8e",
+      "after": "233a1b83ca6217f3d9a5ce8aa76b3c61a6a26ab1a62114cfbcd0db3eb9e31c8e",
+      "scriptOnly": [],
+      "expected": [],
+      "actual": [],
+      "missed": [],
+      "extra": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "code": "// import 'ghost'\nimport fs from 'node:fs'"
+    },
+    {
+      "name": "subpath",
+      "before": "65e293b400abe0572ab143316385c276c7f1d07340b6d198ec4204a8fc99fb94",
+      "after": "65e293b400abe0572ab143316385c276c7f1d07340b6d198ec4204a8fc99fb94",
+      "scriptOnly": [],
+      "expected": [
+        "src/main.ts:1 lodash/uniq"
+      ],
+      "actual": [
+        "src/main.ts:1 lodash/uniq"
+      ],
+      "missed": [],
+      "extra": [],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "code": "import uniq from 'lodash/uniq'"
+    },
+    {
+      "name": "similar names",
+      "before": "8a2fafdc248030e2a4789fccd8140f4763f106d837fd61c677db92cefc31de84",
+      "after": "8a2fafdc248030e2a4789fccd8140f4763f106d837fd61c677db92cefc31de84",
+      "scriptOnly": [],
+      "expected": [
+        "src/main.ts:1 lodash-es"
+      ],
+      "actual": [
+        "src/main.ts:1 lodash-es"
+      ],
+      "missed": [],
+      "extra": [],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "code": "import 'lodash-es'"
+    },
+    {
+      "name": "TS import assignment",
+      "before": "6ded7e52f5895442ec2157564d1a80af025647f237608d1e8123c7cc859eceb6",
+      "after": "6ded7e52f5895442ec2157564d1a80af025647f237608d1e8123c7cc859eceb6",
+      "scriptOnly": [],
+      "expected": [
+        "src/main.ts:1 legacy-lib"
+      ],
+      "actual": [
+        "src/main.ts:1 legacy-lib"
+      ],
+      "missed": [],
+      "extra": [],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "code": "import lib = require('legacy-lib'); lib.run()"
+    },
+    {
+      "name": "mixed bindings",
+      "before": "a9fdef30a72c6311bb65a3f8f21422301ff2a4ab99c9abdab909b9502ebdb54c",
+      "after": "a9fdef30a72c6311bb65a3f8f21422301ff2a4ab99c9abdab909b9502ebdb54c",
+      "scriptOnly": [],
+      "expected": [
+        "src/main.ts:1 two"
+      ],
+      "actual": [
+        "src/main.ts:1 two"
+      ],
+      "missed": [],
+      "extra": [],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "code": "import {a,b} from 'two'"
+    }
+  ],
+  "projects": [
+    {
+      "name": "cache",
+      "before": "d33b61b6c743e4099715b0025a44c9c80f9f92d4ee30af336cd206ddea05978c",
+      "after": "d33b61b6c743e4099715b0025a44c9c80f9f92d4ee30af336cd206ddea05978c",
+      "scriptOnly": [
+        {
+          "package": "@vercel/ncc",
+          "script": "build",
+          "command": "ncc"
+        },
+        {
+          "package": "eslint",
+          "script": "lint",
+          "command": "eslint"
+        },
+        {
+          "package": "jest",
+          "script": "test",
+          "command": "jest"
+        },
+        {
+          "package": "prettier",
+          "script": "format",
+          "command": "prettier"
+        },
+        {
+          "package": "prettier",
+          "script": "format-check",
+          "command": "prettier"
+        },
+        {
+          "package": "typescript",
+          "script": "build",
+          "command": "tsc"
+        },
+        {
+          "package": "typescript",
+          "script": "test",
+          "command": "tsc"
+        }
+      ],
+      "expected": [
+        "src/restoreImpl.ts:1 @actions/cache",
+        "src/restoreImpl.ts:2 @actions/core",
+        "src/saveImpl.ts:1 @actions/cache",
+        "src/saveImpl.ts:2 @actions/core",
+        "src/stateProvider.ts:1 @actions/core",
+        "src/utils/actionUtils.ts:1 @actions/cache",
+        "src/utils/actionUtils.ts:2 @actions/core"
+      ],
+      "actual": [
+        "src/restoreImpl.ts:1 @actions/cache",
+        "src/restoreImpl.ts:2 @actions/core",
+        "src/saveImpl.ts:1 @actions/cache",
+        "src/saveImpl.ts:2 @actions/core",
+        "src/stateProvider.ts:1 @actions/core",
+        "src/utils/actionUtils.ts:1 @actions/cache",
+        "src/utils/actionUtils.ts:2 @actions/core"
+      ],
+      "missed": [],
+      "extra": [],
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "revision": "5a3ec84eff668545956fd18022155c47e93e2684",
+      "lockfileVersion": 2,
+      "files": 10
+    },
+    {
+      "name": "checkout",
+      "before": "4a308f4c5eaae0f4b4f1c6c38e643d3f73d95188c05866c4bb8f795603d24430",
+      "after": "4a308f4c5eaae0f4b4f1c6c38e643d3f73d95188c05866c4bb8f795603d24430",
+      "scriptOnly": [
+        {
+          "package": "@vercel/ncc",
+          "script": "build",
+          "command": "ncc"
+        },
+        {
+          "package": "eslint",
+          "script": "lint",
+          "command": "eslint"
+        },
+        {
+          "package": "jest",
+          "script": "test",
+          "command": "jest"
+        },
+        {
+          "package": "prettier",
+          "script": "format",
+          "command": "prettier"
+        },
+        {
+          "package": "prettier",
+          "script": "format-check",
+          "command": "prettier"
+        },
+        {
+          "package": "typescript",
+          "script": "build",
+          "command": "tsc"
+        }
+      ],
+      "expected": [
+        "src/git-auth-helper.ts:11 uuid",
+        "src/git-auth-helper.ts:2 @actions/core",
+        "src/git-auth-helper.ts:3 @actions/exec",
+        "src/git-auth-helper.ts:5 @actions/io",
+        "src/git-command-manager.ts:1 @actions/core",
+        "src/git-command-manager.ts:2 @actions/exec",
+        "src/git-command-manager.ts:5 @actions/io",
+        "src/git-directory-helper.ts:2 @actions/core",
+        "src/git-directory-helper.ts:5 @actions/io",
+        "src/git-source-provider.ts:1 @actions/core",
+        "src/git-source-provider.ts:7 @actions/io",
+        "src/github-api-helper.ts:2 @actions/core",
+        "src/github-api-helper.ts:4 @actions/github",
+        "src/github-api-helper.ts:5 @actions/io",
+        "src/github-api-helper.ts:8 @actions/tool-cache",
+        "src/github-api-helper.ts:9 uuid",
+        "src/input-helper.ts:1 @actions/core",
+        "src/input-helper.ts:3 @actions/github",
+        "src/main.ts:1 @actions/core",
+        "src/main.ts:2 @actions/core/lib/command",
+        "src/misc/generate-docs.ts:4 js-yaml",
+        "src/ref-helper.ts:2 @actions/core",
+        "src/ref-helper.ts:3 @actions/github",
+        "src/retry-helper.ts:1 @actions/core",
+        "src/state-helper.ts:1 @actions/core",
+        "src/workflow-context-helper.ts:1 @actions/core"
+      ],
+      "actual": [
+        "src/git-auth-helper.ts:11 uuid",
+        "src/git-auth-helper.ts:2 @actions/core",
+        "src/git-auth-helper.ts:3 @actions/exec",
+        "src/git-auth-helper.ts:5 @actions/io",
+        "src/git-command-manager.ts:1 @actions/core",
+        "src/git-command-manager.ts:2 @actions/exec",
+        "src/git-command-manager.ts:5 @actions/io",
+        "src/git-directory-helper.ts:2 @actions/core",
+        "src/git-directory-helper.ts:5 @actions/io",
+        "src/git-source-provider.ts:1 @actions/core",
+        "src/git-source-provider.ts:7 @actions/io",
+        "src/github-api-helper.ts:2 @actions/core",
+        "src/github-api-helper.ts:4 @actions/github",
+        "src/github-api-helper.ts:5 @actions/io",
+        "src/github-api-helper.ts:8 @actions/tool-cache",
+        "src/github-api-helper.ts:9 uuid",
+        "src/input-helper.ts:1 @actions/core",
+        "src/input-helper.ts:3 @actions/github",
+        "src/main.ts:1 @actions/core",
+        "src/main.ts:2 @actions/core/lib/command",
+        "src/misc/generate-docs.ts:4 js-yaml",
+        "src/ref-helper.ts:2 @actions/core",
+        "src/ref-helper.ts:3 @actions/github",
+        "src/retry-helper.ts:1 @actions/core",
+        "src/state-helper.ts:1 @actions/core",
+        "src/workflow-context-helper.ts:1 @actions/core"
+      ],
+      "missed": [],
+      "extra": [],
+      "tp": 26,
+      "fp": 0,
+      "fn": 0,
+      "revision": "11bd71901bbe5b1630ceea73d27597364c9af683",
+      "lockfileVersion": 3,
+      "files": 17
+    },
+    {
+      "name": "setup-node",
+      "before": "cfaf37b247566f428813b27d3b4877fb571142fe3c4fb8012da49c1f0d7bc281",
+      "after": "cfaf37b247566f428813b27d3b4877fb571142fe3c4fb8012da49c1f0d7bc281",
+      "scriptOnly": [
+        {
+          "package": "@vercel/ncc",
+          "script": "build",
+          "command": "ncc"
+        },
+        {
+          "package": "eslint",
+          "script": "lint",
+          "command": "eslint"
+        },
+        {
+          "package": "eslint",
+          "script": "lint:fix",
+          "command": "eslint"
+        },
+        {
+          "package": "jest",
+          "script": "test",
+          "command": "jest"
+        },
+        {
+          "package": "prettier",
+          "script": "format",
+          "command": "prettier"
+        },
+        {
+          "package": "prettier",
+          "script": "format-check",
+          "command": "prettier"
+        }
+      ],
+      "expected": [
+        "src/authutil.ts:4 @actions/core",
+        "src/authutil.ts:5 @actions/github",
+        "src/cache-restore.ts:1 @actions/cache",
+        "src/cache-restore.ts:2 @actions/core",
+        "src/cache-restore.ts:3 @actions/glob",
+        "src/cache-save.ts:1 @actions/core",
+        "src/cache-save.ts:2 @actions/cache",
+        "src/cache-utils.ts:1 @actions/core",
+        "src/cache-utils.ts:2 @actions/exec",
+        "src/cache-utils.ts:3 @actions/cache",
+        "src/cache-utils.ts:4 @actions/glob",
+        "src/distributions/base-distribution-prerelease.ts:1 @actions/tool-cache",
+        "src/distributions/base-distribution-prerelease.ts:3 semver",
+        "src/distributions/base-distribution.ts:1 uuid",
+        "src/distributions/base-distribution.ts:2 @actions/tool-cache",
+        "src/distributions/base-distribution.ts:3 @actions/http-client",
+        "src/distributions/base-distribution.ts:4 @actions/core",
+        "src/distributions/base-distribution.ts:5 @actions/io",
+        "src/distributions/base-distribution.ts:7 semver",
+        "src/distributions/official_builds/official_builds.ts:1 @actions/core",
+        "src/distributions/official_builds/official_builds.ts:2 @actions/tool-cache",
+        "src/main.ts:1 @actions/core",
+        "src/util.ts:1 @actions/core",
+        "src/util.ts:2 @actions/exec",
+        "src/util.ts:3 @actions/io"
+      ],
+      "actual": [
+        "src/authutil.ts:4 @actions/core",
+        "src/authutil.ts:5 @actions/github",
+        "src/cache-restore.ts:1 @actions/cache",
+        "src/cache-restore.ts:2 @actions/core",
+        "src/cache-restore.ts:3 @actions/glob",
+        "src/cache-save.ts:1 @actions/core",
+        "src/cache-save.ts:2 @actions/cache",
+        "src/cache-utils.ts:1 @actions/core",
+        "src/cache-utils.ts:2 @actions/exec",
+        "src/cache-utils.ts:3 @actions/cache",
+        "src/cache-utils.ts:4 @actions/glob",
+        "src/distributions/base-distribution-prerelease.ts:1 @actions/tool-cache",
+        "src/distributions/base-distribution-prerelease.ts:3 semver",
+        "src/distributions/base-distribution.ts:1 uuid",
+        "src/distributions/base-distribution.ts:2 @actions/tool-cache",
+        "src/distributions/base-distribution.ts:3 @actions/http-client",
+        "src/distributions/base-distribution.ts:4 @actions/core",
+        "src/distributions/base-distribution.ts:5 @actions/io",
+        "src/distributions/base-distribution.ts:7 semver",
+        "src/distributions/official_builds/official_builds.ts:1 @actions/core",
+        "src/distributions/official_builds/official_builds.ts:2 @actions/tool-cache",
+        "src/main.ts:1 @actions/core",
+        "src/util.ts:1 @actions/core",
+        "src/util.ts:2 @actions/exec",
+        "src/util.ts:3 @actions/io"
+      ],
+      "missed": [],
+      "extra": [],
+      "tp": 25,
+      "fp": 0,
+      "fn": 0,
+      "revision": "49933ea5288caeca8642d1e84afbd3f7d6820020",
+      "lockfileVersion": 3,
+      "files": 16
+    }
+  ]
+}

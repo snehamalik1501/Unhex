@@ -1,0 +1,123 @@
+{
+  "target": "lodash",
+  "affected": [
+    {
+      "file": "src/cart.ts",
+      "kind": "direct",
+      "path": [
+        "src/cart.ts",
+        "lodash"
+      ]
+    },
+    {
+      "file": "src/checkout.ts",
+      "kind": "indirect",
+      "path": [
+        "src/checkout.ts",
+        "src/cart.ts",
+        "lodash"
+      ]
+    },
+    {
+      "file": "src/storefront.test.ts",
+      "kind": "indirect",
+      "path": [
+        "src/storefront.test.ts",
+        "src/checkout.ts",
+        "src/cart.ts",
+        "lodash"
+      ]
+    }
+  ],
+  "cycles": [],
+  "unresolved": [],
+  "lockfile": {
+    "status": "modeled",
+    "targetStillReachable": false,
+    "retained": [],
+    "unreachable": [
+      "node_modules/lodash"
+    ]
+  },
+  "baselineMismatch": false,
+  "snapshotSha256": "6ad046ec78d134cc1e6462d85ebad76edb0f1a12c6dfe0359f5a5cce6ca283a7",
+  "originalUnchanged": true,
+  "baseline": {
+    "removed": false,
+    "install": "passed",
+    "build": "passed",
+    "tests": {
+      "src/storefront.test.ts :: checkout preserves first occurrence": "passed",
+      "src/storefront.test.ts :: empty cart stays empty": "passed",
+      "src/storefront.test.ts :: account shows the customer": "passed",
+      "src/storefront.test.ts :: legacy delivery estimate": "failed"
+    },
+    "resolved": true,
+    "checks": {
+      "install": "passed",
+      "compile": "passed",
+      "load": "passed",
+      "tests": "failed"
+    },
+    "resolution": "/app/node_modules/lodash/lodash.js",
+    "lockSha256": "058926edaff11063f4076f50382f3558ceac24b745028017919ea45f04c01736",
+    "testExit": 1
+  },
+  "candidate": {
+    "removed": true,
+    "install": "passed",
+    "build": "failed",
+    "tests": "blocked",
+    "resolved": false,
+    "checks": {
+      "install": "passed",
+      "compile": "passed",
+      "load": "failed",
+      "tests": "blocked"
+    },
+    "resolution": "absent",
+    "lockSha256": "019adf2521db55a153ced18ed2500336d0aa657b43090f07f21a68813ee7e997",
+    "phase": "load",
+    "diagnostic": "node:internal/modules/package_json_reader:301\n  throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);\n        ^\n\nError [ERR_MODULE_NOT_FOUND]: Cannot find package 'lodash' imported from /app/dist/cart.js\n    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:301:9)\n    at packageResolve (node:internal/modules/esm/resolve:768:81)\n    at moduleResolve (node:internal/modules/esm/resolve:859:18)\n    at defaultResolve (node:internal/modules/esm/resolve:992:11)\n    at #cachedDefaultResolve (node:internal/modules/esm/loader:701:20)\n    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:721:38)\n    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:759:56)\n    at #resolve (node:internal/modules/esm/loader:683:17)\n    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:603:35)\n    at ModuleJob.syncLink (node:internal/modules/esm/module_job:163:33) {\n  code: 'ERR_MODULE_NOT_FOUND'\n}\n\nNode.js v24.18.0"
+  },
+  "comparison": {
+    "verdict": "new failures",
+    "preExistingFailures": [
+      "test: src/storefront.test.ts :: legacy delivery estimate"
+    ],
+    "newFailures": [
+      "load: Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'lodash' imported from dist/cart.js"
+    ],
+    "repeatedFailures": [],
+    "limitations": [
+      "candidate: tests blocked"
+    ]
+  },
+  "attempts": 2,
+  "consistent": true,
+  "usage": [
+    {
+      "file": "src/cart.ts",
+      "line": 1,
+      "package": "lodash",
+      "specifier": "lodash",
+      "kind": "import",
+      "imported": "default",
+      "local": "lodash",
+      "enclosingFunction": null,
+      "confidence": "high"
+    },
+    {
+      "file": "src/cart.ts",
+      "line": 4,
+      "package": "lodash",
+      "specifier": "lodash",
+      "kind": "reference",
+      "imported": "uniq",
+      "local": "lodash",
+      "enclosingFunction": "cartItems",
+      "confidence": "high"
+    }
+  ],
+  "nextStep": "Keep lodash until the new failures are fixed. Then repeat the experiment."
+}

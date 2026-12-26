@@ -1,0 +1,511 @@
+{
+  "passes": 2,
+  "scannerHash": "aa4bdc6718faffd3ec70ed07006a16c3345f509fcdf5a139662809cab5afd32f",
+  "labelsHash": "dd29099c14f6bee07fd050634760b11345f57520235de6d35be4f488a422c6a8",
+  "controlled": [
+    {
+      "name": "alias",
+      "before": "5c97dd2943e35678e6c802123e4e54dd5c8c2f188a273b1171d1b93b9946ac83",
+      "after": "5c97dd2943e35678e6c802123e4e54dd5c8c2f188a273b1171d1b93b9946ac83",
+      "scriptOnly": [],
+      "expected": [
+        "src/main.ts:1 lodash"
+      ],
+      "actual": [
+        "src/main.ts:1 lodash"
+      ],
+      "missed": [],
+      "extra": [],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "code": "import {uniq as distinct} from 'lodash'; distinct([])"
+    },
+    {
+      "name": "cycle",
+      "before": "393c90e0d311a9e7da315e248dd8ab4c01554539b56acd8a0632edaa8cc6f7ac",
+      "after": "393c90e0d311a9e7da315e248dd8ab4c01554539b56acd8a0632edaa8cc6f7ac",
+      "scriptOnly": [],
+      "expected": [
+        "src/main.ts:1 alpha"
+      ],
+      "actual": [
+        "src/main.ts:1 alpha"
+      ],
+      "missed": [],
+      "extra": [],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "cycles": [
+        [
+          "src/main.ts",
+          "src/peer.ts"
+        ]
+      ],
+      "code": "import './peer'; import x from 'alpha'"
+    },
+    {
+      "name": "literal dynamic",
+      "before": "c15409e0e7e9e6830744e6ccea2cb4de1b4ce00884207724a46c2346cdccd5b6",
+      "after": "c15409e0e7e9e6830744e6ccea2cb4de1b4ce00884207724a46c2346cdccd5b6",
+      "scriptOnly": [],
+      "expected": [
+        "src/main.ts:1 lazy"
+      ],
+      "actual": [
+        "src/main.ts:1 lazy"
+      ],
+      "missed": [],
+      "extra": [],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "code": "void import('lazy')"
+    },
+    {
+      "name": "computed dynamic",
+      "before": "660a27813f7c3d9bbf78e09414b13fb5f9d6b7ae018b6b63ad2c272f2ec4fc6b",
+      "after": "660a27813f7c3d9bbf78e09414b13fb5f9d6b7ae018b6b63ad2c272f2ec4fc6b",
+      "scriptOnly": [],
+      "expected": [],
+      "actual": [],
+      "missed": [],
+      "extra": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "review": [
+        {
+          "file": "src/main.ts",
+          "line": 1,
+          "reason": "computed import",
+          "reference": "import(lib)"
+        }
+      ],
+      "code": "const lib='lazy'; void import(lib)"
+    },
+    {
+      "name": "script only",
+      "before": "ce838b40d4117a52fb6af8d88debc0d3b526484284463eafad15570e0401a3f2",
+      "after": "ce838b40d4117a52fb6af8d88debc0d3b526484284463eafad15570e0401a3f2",
+      "scriptOnly": [
+        {
+          "package": "typescript",
+          "script": "build",
+          "command": "tsc"
+        }
+      ],
+      "expected": [],
+      "actual": [],
+      "missed": [],
+      "extra": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "review": [
+        {
+          "file": "package.json",
+          "line": 1,
+          "reason": "script",
+          "reference": "build: tsc"
+        }
+      ],
+      "code": "export const id=1"
+    },
+    {
+      "name": "shared dependency",
+      "before": "4d36f9d0ff3cc461788184c2319468e54bf8ba8ed62de21f982fecb20a35dd40",
+      "after": "4d36f9d0ff3cc461788184c2319468e54bf8ba8ed62de21f982fecb20a35dd40",
+      "scriptOnly": [],
+      "expected": [
+        "src/main.ts:1 left",
+        "src/main.ts:2 right"
+      ],
+      "actual": [
+        "src/main.ts:1 left",
+        "src/main.ts:2 right"
+      ],
+      "missed": [],
+      "extra": [],
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "retained": [
+        "node_modules/shared"
+      ],
+      "code": "import 'left';\nimport 'right'"
+    },
+    {
+      "name": "shadowed require",
+      "before": "d12b37696ae61bfd139567faf0efa9554b3f7fac0ff62e73e5e32b07e5389976",
+      "after": "d12b37696ae61bfd139567faf0efa9554b3f7fac0ff62e73e5e32b07e5389976",
+      "scriptOnly": [],
+      "expected": [],
+      "actual": [],
+      "missed": [],
+      "extra": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "code": "function f(require:any){require('ghost')}"
+    },
+    {
+      "name": "re-export",
+      "before": "dd5dedabb491c73e4d3e6ac8d4f084002886dafb49ca64f8964f92e2a43ef1e6",
+      "after": "dd5dedabb491c73e4d3e6ac8d4f084002886dafb49ca64f8964f92e2a43ef1e6",
+      "scriptOnly": [],
+      "expected": [
+        "src/main.ts:1 @scope/mod/sub"
+      ],
+      "actual": [
+        "src/main.ts:1 @scope/mod/sub"
+      ],
+      "missed": [],
+      "extra": [],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "code": "export {x as y} from '@scope/mod/sub'"
+    },
+    {
+      "name": "commonjs",
+      "before": "05c83c8c1d325ff3512551809002573aea56496569928961a2cea5d585149295",
+      "after": "05c83c8c1d325ff3512551809002573aea56496569928961a2cea5d585149295",
+      "scriptOnly": [],
+      "expected": [
+        "src/main.ts:1 common"
+      ],
+      "actual": [
+        "src/main.ts:1 common"
+      ],
+      "missed": [],
+      "extra": [],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "code": "const {x:y}=require('common')"
+    },
+    {
+      "name": "comments and builtins",
+      "before": "233a1b83ca6217f3d9a5ce8aa76b3c61a6a26ab1a62114cfbcd0db3eb9e31c8e",
+      "after": "233a1b83ca6217f3d9a5ce8aa76b3c61a6a26ab1a62114cfbcd0db3eb9e31c8e",
+      "scriptOnly": [],
+      "expected": [],
+      "actual": [],
+      "missed": [],
+      "extra": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "code": "// import 'ghost'\nimport fs from 'node:fs'"
+    },
+    {
+      "name": "subpath",
+      "before": "65e293b400abe0572ab143316385c276c7f1d07340b6d198ec4204a8fc99fb94",
+      "after": "65e293b400abe0572ab143316385c276c7f1d07340b6d198ec4204a8fc99fb94",
+      "scriptOnly": [],
+      "expected": [
+        "src/main.ts:1 lodash/uniq"
+      ],
+      "actual": [
+        "src/main.ts:1 lodash/uniq"
+      ],
+      "missed": [],
+      "extra": [],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "code": "import uniq from 'lodash/uniq'"
+    },
+    {
+      "name": "similar names",
+      "before": "8a2fafdc248030e2a4789fccd8140f4763f106d837fd61c677db92cefc31de84",
+      "after": "8a2fafdc248030e2a4789fccd8140f4763f106d837fd61c677db92cefc31de84",
+      "scriptOnly": [],
+      "expected": [
+        "src/main.ts:1 lodash-es"
+      ],
+      "actual": [
+        "src/main.ts:1 lodash-es"
+      ],
+      "missed": [],
+      "extra": [],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "code": "import 'lodash-es'"
+    },
+    {
+      "name": "TS import assignment",
+      "before": "6ded7e52f5895442ec2157564d1a80af025647f237608d1e8123c7cc859eceb6",
+      "after": "6ded7e52f5895442ec2157564d1a80af025647f237608d1e8123c7cc859eceb6",
+      "scriptOnly": [],
+      "expected": [
+        "src/main.ts:1 legacy-lib"
+      ],
+      "actual": [
+        "src/main.ts:1 legacy-lib"
+      ],
+      "missed": [],
+      "extra": [],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "code": "import lib = require('legacy-lib'); lib.run()"
+    },
+    {
+      "name": "mixed bindings",
+      "before": "a9fdef30a72c6311bb65a3f8f21422301ff2a4ab99c9abdab909b9502ebdb54c",
+      "after": "a9fdef30a72c6311bb65a3f8f21422301ff2a4ab99c9abdab909b9502ebdb54c",
+      "scriptOnly": [],
+      "expected": [
+        "src/main.ts:1 two"
+      ],
+      "actual": [
+        "src/main.ts:1 two"
+      ],
+      "missed": [],
+      "extra": [],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "code": "import {a,b} from 'two'"
+    }
+  ],
+  "projects": [
+    {
+      "name": "pg-protocol",
+      "version": "1.16.1",
+      "integrity": "sha512-p9VOFMiHB/ZbJATetbg+99PxssTVSQRnyuPSQ67mN1+1KBOjZaZ83ZQzltnxPhJwSsC3nwVjJ10DVJlerbFzLg==",
+      "sourceHash": "e617ce8c6d08f13e604495a4923f8367d2d02b6ac7cf204460646ce863bd8078",
+      "files": 11,
+      "expected": [],
+      "actual": [],
+      "missed": [],
+      "extra": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0
+    },
+    {
+      "name": "pg-cloudflare",
+      "version": "1.4.1",
+      "integrity": "sha512-6PQbsFWZcp9EmJEwy5cGQ2La+AMWpP46lgbb8X+U/XsHIUweYDNCpeuKck5RxL2MdVFi7krbbEi5nX4Zh7JhrQ==",
+      "sourceHash": "7b4ad1dfd9cdd425fe17f7d60f82552e45da3d2ef366807d41ca6384b1e1277a",
+      "files": 2,
+      "expected": [],
+      "actual": [
+        "src/index.ts:1 cloudflare:sockets",
+        "src/index.ts:40 cloudflare:sockets"
+      ],
+      "missed": [],
+      "extra": [
+        "src/index.ts:1 cloudflare:sockets",
+        "src/index.ts:40 cloudflare:sockets"
+      ],
+      "tp": 0,
+      "fp": 2,
+      "fn": 0
+    },
+    {
+      "name": "tsconfig-paths",
+      "version": "4.2.0",
+      "integrity": "sha512-NoZ4roiN7LnbKn9QqE1amc9DJfzvZXxF4xDavcOWt1BPkdx+m+0gJuPM+S0vCe7zTJMYUP0R8pO2XMr+Y8oLIg==",
+      "sourceHash": "c152c576ff509bec4ac55acdd569d8baccd4550d97c0e419c4136061f2564aaa",
+      "files": 17,
+      "expected": [
+        "src/register.ts:68 minimist",
+        "src/tsconfig-loader.ts:4 json5",
+        "src/tsconfig-loader.ts:6 strip-bom"
+      ],
+      "actual": [
+        "src/register.ts:68 minimist",
+        "src/tsconfig-loader.ts:4 json5",
+        "src/tsconfig-loader.ts:6 strip-bom"
+      ],
+      "missed": [],
+      "extra": [],
+      "tp": 3,
+      "fp": 0,
+      "fn": 0
+    },
+    {
+      "name": "immer",
+      "version": "11.2.15",
+      "integrity": "sha512-KbRz5Jw/RH4d3OYZrRLqoSLS6E7/8HP2MN31oxO9ZnLaWgEEHIyR7cByB+JbfTCrir4m3CYsP079x5FVYMN7ug==",
+      "sourceHash": "c4e07bf69baca13ad96e883004d5c0bab36c7ff5701488f11adf456b4682ee93",
+      "files": 16,
+      "expected": [],
+      "actual": [],
+      "missed": [],
+      "extra": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0
+    },
+    {
+      "name": "react-redux",
+      "version": "9.3.1",
+      "integrity": "sha512-vxMLT0lalUjbZPkoTepWyKAZbjIIFssNx/CEL9lTfwQBU6XpkGSmCNdcCIrkOBUgB68uftZMnbXVb6DwGnhRKQ==",
+      "sourceHash": "d0d17a6266d690a1f9d54aba6f1531dfa13a7583082112c084919612e9f4d051",
+      "files": 30,
+      "expected": [
+        "src/components/Context.ts:1 react",
+        "src/components/Context.ts:3 redux",
+        "src/components/Provider.tsx:1 react",
+        "src/components/Provider.tsx:3 redux",
+        "src/components/connect.tsx:2 react",
+        "src/components/connect.tsx:6 redux",
+        "src/connect/invalidArgFactory.ts:1 redux",
+        "src/connect/mapDispatchToProps.ts:1 redux",
+        "src/connect/mergeProps.ts:1 redux",
+        "src/connect/selectorFactory.ts:1 redux",
+        "src/connect/selectorFactory.ts:2 react",
+        "src/connect/wrapMapToProps.ts:1 redux",
+        "src/hooks/useDispatch.ts:1 react",
+        "src/hooks/useDispatch.ts:2 redux",
+        "src/hooks/useSelector.ts:2 use-sync-external-store/with-selector.js",
+        "src/hooks/useStore.ts:1 react",
+        "src/hooks/useStore.ts:2 redux",
+        "src/types.ts:1 react",
+        "src/types.ts:8 redux",
+        "src/utils/bindActionCreators.ts:1 redux",
+        "src/utils/hoistStatics.ts:9 react",
+        "src/utils/react-is.ts:1 react",
+        "src/utils/react.ts:1 react",
+        "src/utils/useSyncExternalStore.ts:1 use-sync-external-store",
+        "src/utils/useSyncExternalStore.ts:2 use-sync-external-store/with-selector"
+      ],
+      "actual": [
+        "src/components/Context.ts:1 react",
+        "src/components/Context.ts:3 redux",
+        "src/components/Provider.tsx:1 react",
+        "src/components/Provider.tsx:3 redux",
+        "src/components/connect.tsx:2 react",
+        "src/components/connect.tsx:6 redux",
+        "src/connect/invalidArgFactory.ts:1 redux",
+        "src/connect/mapDispatchToProps.ts:1 redux",
+        "src/connect/mergeProps.ts:1 redux",
+        "src/connect/selectorFactory.ts:1 redux",
+        "src/connect/selectorFactory.ts:2 react",
+        "src/connect/wrapMapToProps.ts:1 redux",
+        "src/hooks/useDispatch.ts:1 react",
+        "src/hooks/useDispatch.ts:2 redux",
+        "src/hooks/useSelector.ts:2 use-sync-external-store/with-selector.js",
+        "src/hooks/useStore.ts:1 react",
+        "src/hooks/useStore.ts:2 redux",
+        "src/types.ts:2 react",
+        "src/types.ts:3 react",
+        "src/types.ts:4 react",
+        "src/types.ts:5 react",
+        "src/types.ts:6 react",
+        "src/types.ts:8 redux",
+        "src/utils/bindActionCreators.ts:1 redux",
+        "src/utils/hoistStatics.ts:9 react",
+        "src/utils/react-is.ts:1 react",
+        "src/utils/react.ts:1 react",
+        "src/utils/useSyncExternalStore.ts:1 use-sync-external-store",
+        "src/utils/useSyncExternalStore.ts:2 use-sync-external-store/with-selector"
+      ],
+      "missed": [
+        "src/types.ts:1 react"
+      ],
+      "extra": [
+        "src/types.ts:2 react",
+        "src/types.ts:3 react",
+        "src/types.ts:4 react",
+        "src/types.ts:5 react",
+        "src/types.ts:6 react"
+      ],
+      "tp": 24,
+      "fp": 5,
+      "fn": 1
+    },
+    {
+      "name": "redux",
+      "version": "5.0.1",
+      "integrity": "sha512-M9/ELqF6fy8FwmkpnF0S3YKOqMyoWJ4+CS5Efg2ct3oY9daQvd/Pc71FpGZsVsbl3Cpb+IIcjBDUnnyBdQbq4w==",
+      "sourceHash": "8c97287c52b5854760d60b47b7987b42e23292c1b383e62d92d877c484290753",
+      "files": 17,
+      "expected": [],
+      "actual": [],
+      "missed": [],
+      "extra": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0
+    },
+    {
+      "name": "redux-thunk",
+      "version": "3.1.0",
+      "integrity": "sha512-NW2r5T6ksUKXCabzhL9z+h206HQw/NJkcLm1GPImRQ8IzfXwRGqjVhKJGauHirT0DAuyy6hjdnMZaRoAcy0Klw==",
+      "sourceHash": "6c1fa2e332eda6016277bbbe5eaaac8596bf1ad55699881ab85bc5df3ea9db79",
+      "files": 2,
+      "expected": [
+        "src/index.ts:1 redux",
+        "src/types.ts:1 redux"
+      ],
+      "actual": [
+        "src/index.ts:1 redux",
+        "src/types.ts:1 redux"
+      ],
+      "missed": [],
+      "extra": [],
+      "tp": 2,
+      "fp": 0,
+      "fn": 0
+    },
+    {
+      "name": "reselect",
+      "version": "5.2.0",
+      "integrity": "sha512-AgZ3UOZm3YndfrJ4OYjgrT7bmCm/1iqkjvEfH/oYjzh6PD2qw4QuT3jjnXIrpdt4MTpMXclMT3lXbmRY+XRakw==",
+      "sourceHash": "8ab10e01ac9ade7c098f5116c2db5570a69a3d5373a73b7824b6639318bb224c",
+      "files": 17,
+      "expected": [],
+      "actual": [],
+      "missed": [],
+      "extra": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0
+    },
+    {
+      "name": "tiny-invariant",
+      "version": "1.3.3",
+      "integrity": "sha512-+FbBPE1o9QAYvviau/qC5SE3caw21q3xkvWKBtja5vgqOWIHHJ3ioaq1VPfn/Szqctz2bU/oYeKd9/z5BL+PVg==",
+      "sourceHash": "c9626c34d9f48b4f9ccac3253d4a1647bb336d0017f62a29249acf39c1fdac9e",
+      "files": 1,
+      "expected": [],
+      "actual": [],
+      "missed": [],
+      "extra": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0
+    }
+  ],
+  "summary": {
+    "fixtures": {
+      "tp": 11,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1
+    },
+    "external": {
+      "tp": 29,
+      "fp": 7,
+      "fn": 1,
+      "precision": 0.8055555555555556,
+      "recall": 0.9666666666666667
+    },
+    "combined": {
+      "tp": 40,
+      "fp": 7,
+      "fn": 1,
+      "precision": 0.851063829787234,
+      "recall": 0.975609756097561
+    }
+  }
+}

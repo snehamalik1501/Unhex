@@ -1,0 +1,35 @@
+{
+  "target": "is-number",
+  "snapshotSha256": "6ad046ec78d134cc1e6462d85ebad76edb0f1a12c6dfe0359f5a5cce6ca283a7",
+  "originalUnchanged": true,
+  "baseline": {
+    "removed": false,
+    "install": "passed",
+    "resolved": true,
+    "resolution": "/app/node_modules/is-number/index.js",
+    "lockSha256": "058926edaff11063f4076f50382f3558ceac24b745028017919ea45f04c01736",
+    "build": "passed",
+    "testExit": 1,
+    "tests": {
+      "checkout preserves first occurrence": "passed",
+      "empty cart stays empty": "passed",
+      "account shows the customer": "passed",
+      "legacy delivery estimate": "failed"
+    }
+  },
+  "candidate": {
+    "removed": true,
+    "install": "passed",
+    "resolved": false,
+    "resolution": "absent",
+    "lockSha256": "7e228f412f92c21b5bdb981a202cafdf04fb0020fbc44b83694dc57b456e8f2b",
+    "build": "passed",
+    "testExit": 1,
+    "tests": {
+      "checkout preserves first occurrence": "passed",
+      "empty cart stays empty": "passed",
+      "account shows the customer": "passed",
+      "legacy delivery estimate": "failed"
+    }
+  }
+}

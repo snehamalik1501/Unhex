@@ -1,0 +1,11 @@
+{
+  "snapshotSha256": "6ad046ec78d134cc1e6462d85ebad76edb0f1a12c6dfe0359f5a5cce6ca283a7",
+  "failureCleanup": true,
+  "timeoutCleanup": true,
+  "originalUnchanged": true,
+  "nonRoot": true,
+  "noHostCanary": true,
+  "noDockerSocket": true,
+  "noNetworkRoute": true,
+  "limitsChecked": true
+}

@@ -1,0 +1,50 @@
+{
+  "before": {
+    "revision": "f5ea112dc8c71c9f9a3db9743871e4f33596b13a",
+    "direct": [
+      {
+        "name": "is-number",
+        "section": "dependencies",
+        "requested": "7.0.0",
+        "locked": "7.0.0"
+      }
+    ],
+    "unusedCandidates": [],
+    "importCount": 1,
+    "reviewCount": 4
+  },
+  "after": {
+    "revision": "f40d7da3b8d1cc9bdeb74ff004cf56a25844d10c",
+    "direct": [
+      {
+        "name": "is-number",
+        "section": "dependencies",
+        "requested": "7.0.0",
+        "locked": "7.0.0"
+      },
+      {
+        "name": "lodash",
+        "section": "dependencies",
+        "requested": "4.17.21",
+        "locked": "4.17.21"
+      }
+    ],
+    "unusedCandidates": [
+      "lodash"
+    ],
+    "importCount": 1,
+    "reviewCount": 4
+  },
+  "changes": {
+    "added": [
+      {
+        "name": "lodash",
+        "section": "dependencies",
+        "requested": "4.17.21",
+        "locked": "4.17.21"
+      }
+    ],
+    "removed": [],
+    "changed": []
+  }
+}

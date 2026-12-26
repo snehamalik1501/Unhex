@@ -1,0 +1,260 @@
+[
+  {
+    "profile": "storefront",
+    "target": "is-number",
+    "fault": "installation failure",
+    "pairs": 1,
+    "snapshotSha256": "6ad046ec78d134cc1e6462d85ebad76edb0f1a12c6dfe0359f5a5cce6ca283a7",
+    "originalUnchanged": true,
+    "cleanupVerified": true,
+    "baseline": {
+      "install": "passed",
+      "compile": "passed",
+      "load": "passed",
+      "tests": "failed"
+    },
+    "candidate": {
+      "install": "failed",
+      "compile": "blocked",
+      "load": "blocked",
+      "tests": "blocked"
+    },
+    "comparison": {
+      "verdict": "inconclusive",
+      "preExistingFailures": [
+        "test: src/storefront.test.ts :: legacy delivery estimate"
+      ],
+      "newFailures": [],
+      "repeatedFailures": [],
+      "limitations": [
+        "candidate install: installation failure",
+        "Package resolution after removal is unknown"
+      ]
+    }
+  },
+  {
+    "profile": "storefront",
+    "target": "lodash",
+    "fault": "timeout",
+    "pairs": 1,
+    "snapshotSha256": "6ad046ec78d134cc1e6462d85ebad76edb0f1a12c6dfe0359f5a5cce6ca283a7",
+    "originalUnchanged": true,
+    "cleanupVerified": true,
+    "baseline": {
+      "install": "passed",
+      "compile": "passed",
+      "load": "passed",
+      "tests": "failed"
+    },
+    "candidate": {
+      "install": "passed",
+      "compile": "unavailable",
+      "load": "blocked",
+      "tests": "blocked"
+    },
+    "comparison": {
+      "verdict": "inconclusive",
+      "preExistingFailures": [
+        "test: src/storefront.test.ts :: legacy delivery estimate"
+      ],
+      "newFailures": [],
+      "repeatedFailures": [],
+      "limitations": [
+        "candidate compile: timeout",
+        "candidate: compile unavailable",
+        "candidate: load blocked",
+        "candidate: tests blocked"
+      ]
+    }
+  },
+  {
+    "profile": "storefront",
+    "target": "lodash",
+    "fault": null,
+    "pairs": 2,
+    "snapshotSha256": "6ad046ec78d134cc1e6462d85ebad76edb0f1a12c6dfe0359f5a5cce6ca283a7",
+    "originalUnchanged": true,
+    "cleanupVerified": true,
+    "baseline": {
+      "install": "passed",
+      "compile": "passed",
+      "load": "passed",
+      "tests": "failed"
+    },
+    "candidate": {
+      "install": "passed",
+      "compile": "passed",
+      "load": "failed",
+      "tests": "blocked"
+    },
+    "comparison": {
+      "verdict": "new failures",
+      "preExistingFailures": [
+        "test: src/storefront.test.ts :: legacy delivery estimate"
+      ],
+      "newFailures": [
+        "load: Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'lodash' imported from dist/cart.js"
+      ],
+      "repeatedFailures": [],
+      "limitations": [
+        "candidate: tests blocked"
+      ]
+    }
+  },
+  {
+    "profile": "storefront",
+    "target": "is-number",
+    "fault": null,
+    "pairs": 2,
+    "snapshotSha256": "6ad046ec78d134cc1e6462d85ebad76edb0f1a12c6dfe0359f5a5cce6ca283a7",
+    "originalUnchanged": true,
+    "cleanupVerified": true,
+    "baseline": {
+      "install": "passed",
+      "compile": "passed",
+      "load": "passed",
+      "tests": "failed"
+    },
+    "candidate": {
+      "install": "passed",
+      "compile": "passed",
+      "load": "passed",
+      "tests": "failed"
+    },
+    "comparison": {
+      "verdict": "no new failures",
+      "preExistingFailures": [
+        "test: src/storefront.test.ts :: legacy delivery estimate"
+      ],
+      "newFailures": [],
+      "repeatedFailures": [
+        "test: src/storefront.test.ts :: legacy delivery estimate"
+      ],
+      "limitations": []
+    }
+  },
+  {
+    "profile": "meter",
+    "target": "lodash",
+    "fault": "installation failure",
+    "pairs": 1,
+    "snapshotSha256": "776715373ae0511fdaf4d565984023d07e3a8bf5c7ea7a75c1f04525b3c2f6db",
+    "originalUnchanged": true,
+    "cleanupVerified": true,
+    "baseline": {
+      "install": "passed",
+      "compile": "passed",
+      "load": "passed",
+      "tests": "passed"
+    },
+    "candidate": {
+      "install": "failed",
+      "compile": "blocked",
+      "load": "blocked",
+      "tests": "blocked"
+    },
+    "comparison": {
+      "verdict": "inconclusive",
+      "preExistingFailures": [],
+      "newFailures": [],
+      "repeatedFailures": [],
+      "limitations": [
+        "candidate install: installation failure",
+        "Package resolution after removal is unknown"
+      ]
+    }
+  },
+  {
+    "profile": "meter",
+    "target": "is-number",
+    "fault": "timeout",
+    "pairs": 1,
+    "snapshotSha256": "776715373ae0511fdaf4d565984023d07e3a8bf5c7ea7a75c1f04525b3c2f6db",
+    "originalUnchanged": true,
+    "cleanupVerified": true,
+    "baseline": {
+      "install": "passed",
+      "compile": "passed",
+      "load": "passed",
+      "tests": "passed"
+    },
+    "candidate": {
+      "install": "passed",
+      "compile": "unavailable",
+      "load": "blocked",
+      "tests": "blocked"
+    },
+    "comparison": {
+      "verdict": "inconclusive",
+      "preExistingFailures": [],
+      "newFailures": [],
+      "repeatedFailures": [],
+      "limitations": [
+        "candidate compile: timeout",
+        "candidate: compile unavailable",
+        "candidate: load blocked",
+        "candidate: tests blocked"
+      ]
+    }
+  },
+  {
+    "profile": "meter",
+    "target": "is-number",
+    "fault": null,
+    "pairs": 2,
+    "snapshotSha256": "776715373ae0511fdaf4d565984023d07e3a8bf5c7ea7a75c1f04525b3c2f6db",
+    "originalUnchanged": true,
+    "cleanupVerified": true,
+    "baseline": {
+      "install": "passed",
+      "compile": "passed",
+      "load": "passed",
+      "tests": "passed"
+    },
+    "candidate": {
+      "install": "passed",
+      "compile": "passed",
+      "load": "failed",
+      "tests": "blocked"
+    },
+    "comparison": {
+      "verdict": "new failures",
+      "preExistingFailures": [],
+      "newFailures": [
+        "load: Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'is-number' imported from dist/reading.js"
+      ],
+      "repeatedFailures": [],
+      "limitations": [
+        "candidate: tests blocked"
+      ]
+    }
+  },
+  {
+    "profile": "meter",
+    "target": "lodash",
+    "fault": null,
+    "pairs": 2,
+    "snapshotSha256": "776715373ae0511fdaf4d565984023d07e3a8bf5c7ea7a75c1f04525b3c2f6db",
+    "originalUnchanged": true,
+    "cleanupVerified": true,
+    "baseline": {
+      "install": "passed",
+      "compile": "passed",
+      "load": "passed",
+      "tests": "passed"
+    },
+    "candidate": {
+      "install": "passed",
+      "compile": "passed",
+      "load": "passed",
+      "tests": "passed"
+    },
+    "comparison": {
+      "verdict": "no new failures",
+      "preExistingFailures": [],
+      "newFailures": [],
+      "repeatedFailures": [],
+      "limitations": []
+    }
+  }
+]
