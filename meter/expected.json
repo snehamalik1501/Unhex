@@ -1,0 +1,10 @@
+{
+  "build": 0,
+  "testExit": 0,
+  "tests": {
+    "accepts decimal readings": "passed",
+    "keeps zero usage": "passed",
+    "rejects missing readings": "passed",
+    "rejects a decreasing meter": "passed"
+  }
+}
