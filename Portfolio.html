@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' file:; media-src 'self' file:; base-uri 'none'">
+<title>Unhex · A dependency removal case study</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:17px/1.55 "Segoe UI",Arial,sans-serif;color:#19324a;background:#f5f8fa}main,header,footer{max-width:1232px;margin:auto;padding:0 34px}header,nav,.links,.strip{display:flex;align-items:center;gap:22px;flex-wrap:wrap}header{justify-content:space-between;padding-block:24px;border-bottom:1px solid #cedae2}
+.brand{font-weight:750;font-size:22px;letter-spacing:-.6px;display:flex;align-items:center;gap:9px}.brand svg{color:#007869}
+nav a,footer{font-size:15px}a{color:#09625e;text-decoration-thickness:1px;text-underline-offset:4px;font-weight:600}
+nav a{text-decoration:none;color:#334c61}a:hover{color:#144cb5}a:focus-visible{outline:3px solid #c87309;outline-offset:5px}
+.hero{display:grid;grid-template-columns:.85fr 1.15fr;gap:40px;align-items:center;padding:65px 0}
+h1,h2,h3{line-height:1.09;margin:0;letter-spacing:-.038em}h1{font-size:clamp(42px,4.55vw,66px)}h2{font-size:clamp(32px,3.2vw,46px)}h3{font-size:23px;line-height:1.25}
+.eyebrow{font-size:13px;font-weight:750;text-transform:uppercase;letter-spacing:1.7px;color:#08685f;margin:0 0 18px}p{color:#465f73;margin:16px 0 24px;max-width:76ch}
+.hero p{font-size:19px}.primary{display:inline-block;background:#006b61;color:white;text-decoration:none;padding:12px 20px;border-radius:9px}.primary:hover{color:white;background:#004f49}
+img,video{display:block;width:100%;height:auto;border-radius:13px}figure{margin:0}.product{border:1px solid #cfdae5;box-shadow:0 18px 42px #17324c19}figcaption{font-size:14px;color:#506579;margin-top:12px}
+.strip{justify-content:space-between;padding:28px 38px;background:#122e47;border-radius:16px;color:#cde3ed;font-size:15px}.strip b{display:block;font-size:31px;color:#8fe3cd;letter-spacing:-1px}
+section{padding:52px 0;border-bottom:1px solid #cedae2}.pair{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:26px}video{background:#10273f;max-height:70vh}section .links{margin-top:20px}
+table{border-collapse:collapse;width:100%;text-align:left;font-variant-numeric:tabular-nums}th,td{padding:12px 16px;border-bottom:1px solid #d9e4ed}th{color:#124b51;background:#e5eff2}
+footer{padding-block:28px 48px;color:#435d73}small{font-size:14px;color:#586e80}
+@media(max-width:850px){.hero,.pair{grid-template-columns:1fr}.hero,section{padding:32px 0}header,main,footer{padding-inline:19px}nav{gap:14px}.strip{display:grid;grid-template-columns:1fr 1fr;padding:20px;font-size:14px}.strip b{font-size:25px}th,td{font-size:14px;padding:8px 4px}.links{gap:14px}.hero p{font-size:17px}}
+</style></head>
+<body><header><div class="brand"><svg width="29" height="30" viewBox="0 0 26 28" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="2"><path d="M13 2 24 8v12l-11 6-11-6V8zM2 8l11 6 11-6M13 14v12M7 5l11 6"/></svg>Unhex</div>
+<nav><a href="#demo">Walkthrough</a><a href="#case">Case study</a><a href="#benchmark">Benchmark</a><a href="#design">Architecture</a></nav></header>
+<main><div class="hero"><div><div class="eyebrow">Developer tools &nbsp; / &nbsp; Local release candidate</div>
+<h1>What breaks if we remove it?</h1>
+<p>Unhex traces imports in a TypeScript project, tests a dependency change in disposable copies and separates new failures from tests that already failed.</p>
+<div class="links"><a class="primary" href="evidence/week18/rollback.html">Explore the demo →</a><a href="#demo">Watch 90 seconds</a></div>
+</div><a href="evidence/week24/screens/overview.png"><img class="product" src="evidence/week24/screens/overview.png" alt="Storefront dependency graph, package details and measurement coverage"></a></div>
+<div class="strip"><div><b>9</b>pinned source trees</div><div><b>113</b>TypeScript files</div><div><b>11</b>baseline and change pairs</div><div><b>85</b>automated tests passed</div></div>
+<section id="demo"><div class="eyebrow">01 &nbsp; / &nbsp; Walkthrough</div><h2>Follow a checkout failure</h2>
+<p>Start with the package graph, follow the failing import, then compare a proposed fix against the same baseline. The walkthrough uses local screenshots and synthetic narration.</p>
+<video controls preload="metadata" poster="evidence/week24/screens/storefront.png" src="evidence/week24/walkthrough.mp4"></video>
+<div class="links"><a href="evidence/week24/transcript.md">Read the transcript</a><a href="viewer/dist/Unhex.html">Open the offline report viewer</a></div></section>
+<section id="case"><div class="eyebrow">02 &nbsp; / &nbsp; Case study</div><h2>One failing test, two different decisions</h2>
+<p>The storefront already failed a delivery estimate test. Treating any red test as a failed removal would hide the difference between a pre-existing problem and a new one.</p>
+<div class="pair"><div><h3>Remove is-number</h3><p>No source path reached the package. Both clean trials loaded the application and repeated the original failure. Check scripts and configuration before removing it permanently.</p></div><div><h3>Keep lodash until the patch is reviewed</h3><p>The cart imported lodash. Removing it broke startup before tests could run. Replacing the supported <code>uniq</code> call with a native <code>Set</code> restored startup and the original test outcomes.</p></div></div>
+<figure><a href="evidence/week24/screens/comparison.png"><img class="product" src="evidence/week24/screens/comparison.png" alt="Predicted import paths, patch and before-and-after checks"></a>
+<figcaption>The available tests cover the fixture. External callers and custom iterators still require review.</figcaption></figure>
+<div class="links"><a href="output/pdf/Unhex-lodash.pdf">Example PDF</a><a href="evidence/week24/trials.json">Five raw trial reports</a><a href="evidence/week24/screens/cycle.png">Cycle example</a></div></section>
+<section id="benchmark"><div class="eyebrow">03 &nbsp; / &nbsp; Benchmark</div><h2>Where the scanner missed</h2><p>Two independent passes over the same pinned inputs produced identical predictions. A match requires the correct file, import statement line and package specifier.</p>
+<table><thead><tr><th>Dataset</th><th>Matched</th><th>Extra</th><th>Missed</th></tr></thead><tbody><tr><td>9 package trees</td><td>29</td><td>7</td><td>1</td></tr><tr><td>14 controlled fixtures</td><td>11</td><td>0</td><td>0</td></tr></tbody></table>
+<p>External precision was <strong>80.56%</strong> and recall was <strong>96.67%</strong>. One multiline React declaration generated five binding lines and missed its opening line. Two Cloudflare runtime imports were mistaken for npm packages. Six trees had no labelled npm sites, and React Redux contributed 25 of the 30 positive labels.</p>
+<div class="links"><a href="evidence/week24/imports.json">Raw predictions</a><a href="benchmark/week24-labels.json">Labels and pins</a><a href="evidence/week24/README.md">Method and test matrix</a></div></section>
+<section id="design"><div class="eyebrow">04 &nbsp; / &nbsp; Architecture</div><h2>How a verdict reaches the editor</h2>
+<p>The CLI builds the graph and compares test runs. Only the two reviewed projects can enter the sandbox. VS Code reads a static snapshot. Optional local AI can select cited explanations and cannot change a verdict.</p>
+<a href="evidence/week24/architecture.svg"><img src="evidence/week24/architecture.svg" alt="Architecture from static inputs and isolated checks to JSON, dashboard and editor"></a>
+<div class="links"><a href="evidence/week24/setup.md">PyCharm setup</a><a href="evidence/week24/peer-check.md">Reproduction checklist</a><a href="evidence/week24/licenses.json">Dependency licenses</a></div></section></main>
+<footer>Unhex 2.0.0-rc.1 &nbsp; · &nbsp; Private local build &nbsp; · &nbsp; Independent peer review pending</footer></body></html>
