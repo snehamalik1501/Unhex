@@ -1,0 +1,89 @@
+{
+  "name": "unhex",
+  "displayName": "Unhex",
+  "publisher": "unhex-local",
+  "version": "0.1.0",
+  "description": "Inspect local dependency paths and preview proposed replacements in TypeScript projects.",
+  "engines": {
+    "vscode": "^1.96.0"
+  },
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "main": "./extension.cjs",
+  "activationEvents": [
+    "workspaceContains:.unhex/editor.json"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "unhex.reload",
+        "title": "Reload Report",
+        "category": "Unhex",
+        "icon": "$(refresh)",
+        "enablement": "isWorkspaceTrusted"
+      },
+      {
+        "command": "unhex.graph",
+        "title": "Open Dependency Graph",
+        "category": "Unhex",
+        "icon": "$(type-hierarchy)",
+        "enablement": "isWorkspaceTrusted"
+      },
+      {
+        "command": "unhex.preview",
+        "title": "Preview Fix",
+        "category": "Unhex",
+        "icon": "$(diff)",
+        "enablement": "isWorkspaceTrusted"
+      },
+      {
+        "command": "unhex.jump",
+        "title": "Jump to Source",
+        "category": "Unhex",
+        "icon": "$(go-to-file)",
+        "enablement": "isWorkspaceTrusted"
+      }
+    ],
+    "views": {
+      "explorer": [
+        {
+          "id": "unhex.packages",
+          "name": "Unhex · Packages",
+          "when": "isWorkspaceTrusted",
+          "visibility": "collapsed"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "unhex.reload",
+          "when": "view == unhex.packages",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "unhex.graph",
+          "when": "view == unhex.packages && viewItem =~ /^(package|fixable)$/",
+          "group": "inline@0"
+        },
+        {
+          "command": "unhex.preview",
+          "when": "view == unhex.packages && viewItem == fixable",
+          "group": "inline@1"
+        }
+      ]
+    }
+  }
+}

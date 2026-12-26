@@ -1,0 +1,9 @@
+{
+  "name": "unhex-tests",
+  "publisher": "unhex-local",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.96.0"
+  },
+  "main": "./index.cjs"
+}
