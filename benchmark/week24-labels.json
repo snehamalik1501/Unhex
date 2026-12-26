@@ -1,0 +1,71 @@
+{
+  "pg-protocol": [
+    "1.16.1",
+    []
+  ],
+  "pg-cloudflare": [
+    "1.4.1",
+    []
+  ],
+  "tsconfig-paths": [
+    "4.2.0",
+    [
+      "register.ts:68 minimist",
+      "tsconfig-loader.ts:4 json5",
+      "tsconfig-loader.ts:6 strip-bom"
+    ]
+  ],
+  "immer": [
+    "11.2.15",
+    []
+  ],
+  "react-redux": [
+    "9.3.1",
+    [
+      "types.ts:1 react",
+      "types.ts:8 redux",
+      "components/connect.tsx:2 react",
+      "components/connect.tsx:6 redux",
+      "components/Context.ts:1 react",
+      "components/Context.ts:3 redux",
+      "components/Provider.tsx:1 react",
+      "components/Provider.tsx:3 redux",
+      "connect/invalidArgFactory.ts:1 redux",
+      "connect/mapDispatchToProps.ts:1 redux",
+      "connect/mergeProps.ts:1 redux",
+      "connect/selectorFactory.ts:1 redux",
+      "connect/selectorFactory.ts:2 react",
+      "connect/wrapMapToProps.ts:1 redux",
+      "hooks/useDispatch.ts:1 react",
+      "hooks/useDispatch.ts:2 redux",
+      "hooks/useSelector.ts:2 use-sync-external-store/with-selector.js",
+      "hooks/useStore.ts:1 react",
+      "hooks/useStore.ts:2 redux",
+      "utils/bindActionCreators.ts:1 redux",
+      "utils/hoistStatics.ts:9 react",
+      "utils/react-is.ts:1 react",
+      "utils/react.ts:1 react",
+      "utils/useSyncExternalStore.ts:1 use-sync-external-store",
+      "utils/useSyncExternalStore.ts:2 use-sync-external-store/with-selector"
+    ]
+  ],
+  "redux": [
+    "5.0.1",
+    []
+  ],
+  "redux-thunk": [
+    "3.1.0",
+    [
+      "index.ts:1 redux",
+      "types.ts:1 redux"
+    ]
+  ],
+  "reselect": [
+    "5.2.0",
+    []
+  ],
+  "tiny-invariant": [
+    "1.3.3",
+    []
+  ]
+}

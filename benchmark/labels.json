@@ -1,0 +1,42 @@
+{
+  "cache": {
+    "revision":"5a3ec84eff668545956fd18022155c47e93e2684",
+    "files":{
+      "restoreImpl":"1:cache 2:core",
+      "saveImpl":"1:cache 2:core",
+      "stateProvider":"1:core",
+      "utils/actionUtils":"1:cache 2:core"
+    }
+  },
+  "checkout":{
+    "revision":"11bd71901bbe5b1630ceea73d27597364c9af683",
+    "files":{
+      "git-auth-helper":"2:core 3:exec 5:io 11:uuid",
+      "git-command-manager":"1:core 2:exec 5:io",
+      "git-directory-helper":"2:core 5:io",
+      "git-source-provider":"1:core 7:io",
+      "github-api-helper":"2:core 4:github 5:io 8:tool-cache 9:uuid",
+      "input-helper":"1:core 3:github",
+      "main":"1:core 2:core/lib/command",
+      "ref-helper":"2:core 3:github",
+      "retry-helper":"1:core",
+      "state-helper":"1:core",
+      "workflow-context-helper":"1:core",
+      "misc/generate-docs":"4:js-yaml"
+    }
+  },
+  "setup-node":{
+    "revision":"49933ea5288caeca8642d1e84afbd3f7d6820020",
+    "files":{
+      "authutil":"4:core 5:github",
+      "cache-restore":"1:cache 2:core 3:glob",
+      "cache-save":"1:core 2:cache",
+      "cache-utils":"1:core 2:exec 3:cache 4:glob",
+      "main":"1:core",
+      "util":"1:core 2:exec 3:io",
+      "distributions/base-distribution-prerelease":"1:tool-cache 3:semver",
+      "distributions/base-distribution":"1:uuid 2:tool-cache 3:http-client 4:core 5:io 7:semver",
+      "distributions/official_builds/official_builds":"1:core 2:tool-cache"
+    }
+  }
+}
