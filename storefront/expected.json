@@ -1,0 +1,28 @@
+{
+  "build": 0,
+  "testExit": 1,
+  "tests": {
+    "account shows the customer": "passed",
+    "checkout preserves first occurrence": "passed",
+    "legacy delivery estimate": "failed",
+    "empty cart stays empty": "passed"
+  },
+  "findings": {
+    "lodash": [
+      "src/checkout.ts",
+      "src/cart.ts",
+      "lodash.uniq"
+    ],
+    "unused": [
+      "is-number"
+    ],
+    "unrelated": [
+      "src/account.ts"
+    ],
+    "removal": {
+      "lodash": "Build blocked at cart import",
+      "is-number": "Baseline unchanged",
+      "lodash after supported uniq replacement": "Baseline restored"
+    }
+  }
+}

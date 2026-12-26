@@ -1,0 +1,1 @@
+{"name":"storefront","private":true,"version":"1.0.0","type":"module","scripts":{"build":"tsc","test":"vitest run"},"dependencies":{"lodash":"^4.17.21","is-number":"7.0.0"},"devDependencies":{"typescript":"~5.9.3","@types/lodash":"^4","vitest":"^4","@types/node":"^24"}}
