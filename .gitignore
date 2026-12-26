@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.idea/
+src/generated/prisma/
+.env
+.unhex/
+.depsurgeon/
+/tmp/week24/
+/output/release/
