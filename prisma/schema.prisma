@@ -1,0 +1,28 @@
+generator client {
+  provider = "prisma-client"
+  output = "../src/generated/prisma"
+  moduleFormat = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model ScanRun {
+  id          String   @id @default(uuid()) @db.Uuid
+  project     String
+  label       String
+  revision    String
+  createdAt   DateTime @default(now()) @db.Timestamptz(3)
+  toolVersion String
+  direct      Json
+  report      Json
+
+  @@index([project, createdAt])
+}
+
+model ScanRetention {
+  project String @id
+  keep    Int
+}
